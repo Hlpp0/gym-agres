@@ -80,7 +80,7 @@ details.card.edit>summary,.acc>summary{cursor:pointer;list-style:none;display:fl
 .tcanvas{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fbfbfa;max-height:72vh;-webkit-overflow-scrolling:touch}.tstage{position:relative}.tzoom{position:relative;transform-origin:0 0}
 .tnode{position:absolute;box-sizing:border-box;width:160px;height:72px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 9px;display:grid;align-content:center;gap:1px;font-size:12.5px;line-height:1.2;box-shadow:0 1px 2px rgba(0,0,0,.05);cursor:pointer;user-select:none;-webkit-user-select:none;z-index:2;overflow:hidden}
 .tnode .code{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:var(--muted)}.tnode .tn{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.tnode.ghost{border-style:dashed}.tnode.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}.tnode.pre{border-color:#2383e2;background:#e7f1fb}.tnode.nxt{border-color:var(--s3i);background:var(--s3)}.tnode.dim{color:#b4b3af}.tnode.dim .code{color:#c9c8c4}.tnode.target{box-shadow:0 0 0 3px #2383e2}
+.tnode.ghost{border-style:dashed}.tnode.tsel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}.tnode.pre{border-color:#2383e2;background:#e7f1fb}.tnode.nxt{border-color:var(--s3i);background:var(--s3)}.tnode.dim{color:#b4b3af}.tnode.dim .code{color:#c9c8c4}.tnode.target{box-shadow:0 0 0 3px #2383e2}
 .editing .tnode{touch-action:none;cursor:grab}.tplug{position:absolute;right:-1px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:#2383e2;border:2px solid #fff;touch-action:none;cursor:crosshair}
 .tlinks{position:absolute;left:0;top:0;z-index:1;overflow:visible}.tlinks path{fill:none;stroke:#d5d4d0;stroke-width:1.6}.tlinks path.hl,.tlinks path.on{stroke:var(--ink);stroke-width:2.4}.tlinks path.hit{stroke:transparent;stroke-width:14;pointer-events:none}.editing .tlinks path.hit{pointer-events:stroke;cursor:pointer}.tlinks path.drag{stroke:#2383e2;stroke-dasharray:5 4;stroke-width:2}
 .tiso{position:absolute;left:24px;right:24px;border-top:1px dashed var(--line);padding-top:4px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
@@ -95,11 +95,11 @@ body.boardmode{overflow:hidden}
 .tbar>*,.tpanel>*,.tzbar>*{pointer-events:auto}
 .tbox{background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:grid;gap:6px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .tbox.row{display:flex}
-.tbar .ttl{font-size:17px}
+.tbar .ttl{font-size:17px}@media(max-width:480px){.tbar .ttl{display:none}}
 .tzbar{position:fixed;right:10px;top:calc(128px + env(safe-area-inset-top));z-index:20;display:grid;gap:4px;pointer-events:none}.tzbar .btn{min-height:36px;min-width:40px;padding:2px 4px;font-size:14px}
 .tzbar .btn{box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .tpanel{position:fixed;left:8px;right:8px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:20;display:grid;gap:6px;pointer-events:none;max-width:720px;margin:0 auto}
-.tchk{max-height:42vh;overflow:auto}
+.tchk{max-height:42vh;overflow:auto}.tpk{display:grid;gap:6px}.tpk .btn{justify-content:flex-start;text-align:left;white-space:normal}.tpick{border-color:var(--ink)}
 .btn.icon{min-width:40px;padding:6px 8px;text-align:center}
 .seg .s-pre[aria-pressed="true"]{background:#e7f1fb;color:#174a7a}.seg .s-nxt[aria-pressed="true"]{background:var(--s3);color:var(--s3i)}.seg button{padding:8px 10px}
 
@@ -121,7 +121,7 @@ body.boardmode{overflow:hidden}
 .card ol a,.card p a{color:var(--ink);text-decoration-color:var(--line);text-underline-offset:3px}
 .revbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fdf6e3;border:1px solid #f1e2b8;border-radius:10px;padding:8px 10px}.revbar .small{margin-right:auto}.revbar .btn{min-height:34px;padding:4px 12px}
 .review{border-color:#f1e2b8;background:linear-gradient(#fffdf6,var(--bg))}.tabs a.due{position:relative}.tabs a.due::after{content:"";position:absolute;top:7px;left:calc(50% + 9px);width:8px;height:8px;border-radius:50%;background:#e16b2b}
-.etbl .cell{min-width:0}.etbl .cell.code{width:76px;font-family:ui-monospace,Menlo,monospace}.etbl td.wide{min-width:260px;width:40%}.etbl td.small{padding:6px 8px;white-space:normal}
+.etbl .cell{min-width:0}.etbl tr.delr td{opacity:.5;text-decoration:line-through}.etbl tr.delr td:last-child{opacity:1;text-decoration:none}.etbl .cell.code{width:76px;font-family:ui-monospace,Menlo,monospace}.etbl td.wide{min-width:260px;width:40%}.etbl td.small{padding:6px 8px;white-space:normal}
 .tbl textarea.cell{border:0;background:transparent;padding:10px 6px;width:100%;min-width:220px;font-size:14px;line-height:1.35;resize:none;overflow:hidden;display:block;border-radius:0}.tbl textarea.cell:focus{background:var(--hover);outline:2px solid #2383e2;outline-offset:-2px}
 .thf{all:unset;cursor:pointer;display:inline-flex;gap:4px;align-items:center;white-space:nowrap}.thf .thi{font-size:10px;color:#b4b3af}.thf.on{color:#2383e2}.thf.on .thi{color:#2383e2}
 .modal.sheet{place-items:end center;padding:0}.modal.sheet>section{width:min(520px,100%);border-radius:14px 14px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:80vh;overflow:auto}
@@ -257,8 +257,12 @@ const keyOfFam=(f,a=S.engin)=>(FAMREV[a]&&FAMREV[a][f])||f;
 const famRank=f=>{ const k=keyOfFam(f); const o=(FAMS().o||{})[S.engin]; if(o){ const j=o.indexOf(k); if(j>=0) return j-1000; } const i=FAM_ORDER.indexOf(k); if(i>=0) return i; const n=EST_FAMNUM[S.engin+"|"+k]; if(n) return 100+n%100; const m=String(k).match(/C(\d)$/); return m?300+ +m[1]:400; };
 const codeOf=e=>/^\d{5}$/.test(e.stv||"")?+e.stv:(e.base?0:99999);
 /* noms modifiés et éléments masqués par l'admin (content el_{id}.n / .hide), appliqués à chaque rendu */
-function syncEls(){ for(const e of ALLE){ if(e.n0===undefined){ e.n0=e.n; e.stv0=e.stv||""; e.v0=e.v||""; e.c0=e.c||[]; } const c=S.content&&S.content["el_"+e.id];
-  e.n=(c&&c.n)||e.n0; e.stv=c&&c.stv!=null?c.stv:e.stv0; e.v=c&&c.v!=null?c.v:e.v0; e.c=c&&Array.isArray(c.c)?c.c:e.c0; e.hide=!!(c&&c.hide); }
+function syncEls(){
+  const cont=S.content||{};
+  for(const k in cont){ const c=cont[k]; if(!k.startsWith("el_")||!c||!c.new) continue; const id=k.slice(3); if(!BY[id]){ const e={id,a:c.new.a,n:c.new.n,c:[],stv:"",s:"",v:"",h:/--/.test(c.new.n),cu:1}; ALLE.push(e); BY[id]=e; } }
+  for(let i=ALLE.length-1;i>=0;i--){ const e=ALLE[i]; if(e.cu&&!(cont["el_"+e.id]&&cont["el_"+e.id].new)){ ALLE.splice(i,1); delete BY[e.id]; } }
+  for(const e of ALLE){ if(e.n0===undefined){ e.n0=e.n; e.stv0=e.stv||""; e.v0=e.v||""; e.c0=e.c||[]; } const c=S.content&&S.content["el_"+e.id];
+  e.n=(c&&c.n)||e.n0; e.stv=c&&c.stv!=null?c.stv:e.stv0; e.v=c&&c.v!=null?c.v:e.v0; e.c=c&&Array.isArray(c.c)?c.c:e.c0; e.del=!!(c&&c.del); e.hide=!!(c&&c.hide)||e.del; }
   FAMREV={}; for(const e of ALLE){ const k=famKey(e); (FAMREV[e.a]=FAMREV[e.a]||{})[famName(e.a,k)]=k; } }
 /* identité d'un élément (nom, code, valeur, catégories) : on n'enregistre que ce qui diffère de l'origine */
 function elIdent(e,{n,stv,v,cats}){ const o={}; n=String(n||"").trim().slice(0,160); stv=String(stv||"").replace(/\D/g,"").slice(0,5); v=String(v||"");
@@ -639,7 +643,7 @@ Object.assign(POSTES_EL,{"f1": ["Fente tenue 3 s face au miroir", "Fente + bascu
 /* ---------- contenu modifiable par l'admin (collection content) ---------- */
 const CT=k=>(S.content&&S.content[k])||null;
 const elC=id=>({...(FICHE_DEF[id]||{}),...(CT("el_"+id)||{})});
-const preOf=id=>{ const c=elC(id); return Array.isArray(c.pre)?c.pre:(PRE[id]||[]); };
+const preOf=id=>{ const c=elC(id); return (Array.isArray(c.pre)?c.pre:(PRE[id]||[])).filter(p=>BY[p]&&!BY[p].del); };
 const nextOf=id=>ALLE.filter(e=>preOf(e.id).includes(id));
 const ficheOf=e=>elC(e.id).fiche||FICHES[e.id]||"";
 const hashId=s=>{ let h=5381; for(const ch of String(s)) h=((h*33)^ch.charCodeAt(0))>>>0; return "p"+h.toString(36); };
@@ -743,12 +747,12 @@ function vBiblio(id){
 }
 function vBibElements(){
   const q=norm(S.bibQ); const sol=S.engin==="sol";
-  const els=ALLE.filter(e=>e.a===S.engin&&(!e.hide||isAdmin())&&(!q||norm(e.n+" "+e.stv).includes(q))).sort((a,b)=>codeOf(a)-codeOf(b)||minCat(a)-minCat(b)||a.n.localeCompare(b.n,"fr"));
+  const els=ALLE.filter(e=>e.a===S.engin&&(!e.hide||(isAdmin()&&!e.del))&&(!q||norm(e.n+" "+e.stv).includes(q))).sort((a,b)=>codeOf(a)-codeOf(b)||minCat(a)-minCat(b)||a.n.localeCompare(b.n,"fr"));
   const by={}; els.forEach(e=>{ const f=famOf(e); (by[f]=by[f]||[]).push(e); });
   const fk=f=>Math.min(...by[f].map(e=>e.base?99999:codeOf(e))); const fams=Object.keys(by).sort((a,b)=>fk(a)-fk(b));
   return `<button class="back" data-go="biblio">‹ Bibliothèque</button><h1 style="font-size:22px">Éléments · ${enginName(S.engin)}</h1>${enginBar()}
   <input class="inp" id="bibQ" type="search" placeholder="Rechercher un nom ou un code" value="${esc(S.bibQ||"")}" aria-label="Rechercher un élément">
-  ${isAdmin()?`<div class="row"><button class="btn" data-go="biblio--familles">✏️ Familles</button><button class="btn" data-go="biblio--table">🗂️ Tableau des éléments</button></div>`:""}
+  ${isAdmin()?`<div class="row"><button class="btn primary" data-eladd>+ Ajouter un élément</button><button class="btn" data-go="biblio--familles">✏️ Familles</button><button class="btn" data-go="biblio--table">🗂️ Tableau des éléments</button></div>`:""}
   ${fams.map(f=>`<section class="card flush"><h2>${esc(f)}${famPen(f)}</h2><div class="divide">${by[f].map(e=>`<button class="li elrow" data-go="biblio--el-${e.id}"><span class="code">${/^\d{5}$/.test(e.stv||"")?e.stv:e.base?"GETUMA":"·"}</span><span class="tag cat val">${valTag(e)||"·"}</span><span class="grow t">${esc(e.n)}${e.hide?` <span class="tag">masqué</span>`:""}${!e.base&&catRange(e)?`<span class="d">Programme ${catRange(e)}</span>`:""}</span><span class="media">${mediaIcons(elC(e.id).media,ficheOf(e)||elC(e.id).desc)}</span><span class="chev">›</span></button>`).join("")}</div></section>`).join("")||`<div class="empty">Aucun élément trouvé.</div>`}
   <p class="xs muted" style="margin:0">Code STV, catégories où l'élément est demandé, nom. Icônes : image, vidéo, fiche technique.</p>`;
 }
@@ -860,6 +864,27 @@ function newFamBox(cb){ const m=document.createElement("div"); m.className="moda
   m.addEventListener("click",e=>{ if(e.target===m||e.target.closest("[data-no]")){ m.remove(); cb(null); } if(e.target.closest("[data-yes]")) ok(); }); m.addEventListener("keydown",e=>{ if(e.key==="Enter") ok(); });
   document.body.appendChild(m); setTimeout(()=>$("#nfIn",m).focus(),30); }
 function addFam(a,name){ const f=FAMS(); const x={...(f.x||{})}; const ks=famKeys(a); if(ks.some(k=>famName(a,k)===name)) return keyOfFam(name,a); x[a]=[...(x[a]||[]),name]; const o={...(f.o||{})}; o[a]=[...ks,name]; saveFams({x,o}); return name; }
+
+/* ajouter un élément (admin) : document content.el_u… avec new:{a,n} ; supprimer : del:1 (éléments d'origine, restaurables) ou effacement (éléments ajoutés) */
+function addElBox(){ const a=S.engin; const ks=famKeys(a); const m=document.createElement("div"); m.className="modal";
+  m.innerHTML=`<section role="dialog" aria-modal="true" aria-label="Nouvel élément"><h2 style="margin:0">Nouvel élément · ${enginName(a)}</h2>
+   <label class="f">Nom<textarea class="inp grow" rows="2" id="naN" style="resize:none"></textarea></label>
+   <div class="row" style="flex-wrap:nowrap"><label class="f" style="flex:1">Code EST<input class="inp" id="naC" inputmode="numeric" placeholder="10101"></label>
+    <label class="f" style="flex:1">Valeur<select class="sel" id="naV"><option value="">-</option>${["B","L","4","5","6","7"].map(v=>`<option>${v}</option>`).join("")}</select></label></div>
+   <label class="f">Famille<select class="sel" id="naF">${ks.map(k=>`<option value="${esc(k)}" ${S.fam&&famName(a,k)===S.fam?"selected":""}>${esc(famName(a,k))}</option>`).join("")}</select></label>
+   <label class="f">Exigé dans le programme (catégories)<input class="inp" id="naK" placeholder="ex. C1 C2 (vide = hors programme)"></label>
+   <div class="row" style="justify-content:flex-end"><button class="btn" data-no>Annuler</button><button class="btn primary" data-yes>Créer l'élément</button></div></section>`;
+  const ok=()=>{ const n=$("#naN",m).value.trim().replace(/\s+/g," ").slice(0,160); if(!n){ $("#naN",m).focus(); return; }
+    const id="u"+uid(); const cats=($("#naK",m).value.toUpperCase().match(/C[1-7]/g)||[]);
+    store.set("content","el_"+id,{new:{a,n},stv:$("#naC",m).value.trim().slice(0,8),v:$("#naV",m).value,c:[...new Set(cats)],fam:$("#naF",m).value});
+    m.remove(); toast("Élément créé"); go("biblio","el-"+id); };
+  m.addEventListener("click",e=>{ if(e.target===m||e.target.closest("[data-no]")) m.remove(); if(e.target.closest("[data-yes]")) ok(); });
+  document.body.appendChild(m); setTimeout(()=>$("#naN",m).focus(),30); }
+function delEl(id,after){ const e=BY[id]; if(!e) return; const k="el_"+id;
+  const used=ALLE.filter(x=>preOf(x.id).includes(id)).length; const ev=Object.values(S.gymnasts).filter(g=>g.st&&g.st[id]&&g.st[id].s).length;
+  confirmBox(`Supprimer « ${e.n} » ?${used?` Il est prérequis de ${used} élément${used>1?"s":""} (les liens seront retirés).`:""}${ev?` ${ev} gymnaste${ev>1?"s ont":" a"} une évaluation sur cet élément (elle reste dans l'historique).`:""}${e.cu?" Cet élément a été ajouté à la main : il sera effacé.":" Élément du catalogue d'origine : tu pourras le restaurer depuis le tableau des éléments."}`,"Supprimer",()=>{
+    if(e.cu) store.del("content",k); else store.set("content",k,{...(CT(k)||{}),del:1});
+    toast("Élément supprimé"); if(after) go(...after.split("--")); }); }
 /* ---------- tableau des éléments (admin) : correction rapide, comme le tableau des gymnastes ---------- */
 function vElTable(){
   const q=norm(S.etQ||"");
@@ -867,24 +892,25 @@ function vElTable(){
   const dk=e=>norm(e.n).replace(/[^a-z0-9]+/g," ").trim()+(/--/.test(e.n)?"|t":""); const dupN={}; all.forEach(e=>{ dupN[dk(e)]=(dupN[dk(e)]||0)+1; });
   const isDup=e=>dupN[dk(e)]>1; const isEd=e=>{ const c=CT("el_"+e.id); return !!(c&&(c.n||c.stv!=null||c.v!=null||c.c)); };
   const cats=e=>(e.c||[]).filter(x=>/^C\d$/.test(x)).join(" ");
-  const etat=e=>[isDup(e)?"Doublon":"",!e.stv?"Sans code":"",isEd(e)?"Modifié":""].filter(Boolean).join(", ")||"OK";
-  const cols=[{k:"code",l:"Code",get:e=>e.stv||"",num:1},{k:"n",l:"Nom",get:e=>e.n},{k:"fam",l:"Famille",get:e=>famOf(e),enum:1},{k:"v",l:"Valeur",get:e=>e.v||"",enum:1},{k:"c",l:"Programme",get:e=>cats(e)||"",enum:1},{k:"src",l:"Origine",get:e=>e.x?"Catalogue EST":"Programme",enum:1},{k:"etat",l:"État",get:etat,enum:1},{k:"hide",l:"Masqué",get:e=>e.hide?"Oui":"Non",enum:1}];
+  const etat=e=>e.del?"Supprimé":[e.cu?"Ajouté":"",isDup(e)?"Doublon":"",!e.stv?"Sans code":"",isEd(e)&&!e.cu?"Modifié":""].filter(Boolean).join(", ")||"OK";
+  const cols=[{k:"code",l:"Code",get:e=>e.stv||"",num:1},{k:"n",l:"Nom",get:e=>e.n},{k:"fam",l:"Famille",get:e=>famOf(e),enum:1},{k:"v",l:"Valeur",get:e=>e.v||"",enum:1},{k:"c",l:"Programme",get:e=>cats(e)||"",enum:1},{k:"src",l:"Origine",get:e=>e.cu?"Ajouté":e.x?"Catalogue EST":"Programme",enum:1},{k:"etat",l:"État",get:etat,enum:1},{k:"hide",l:"Masqué",get:e=>e.hide?"Oui":"Non",enum:1}];
   const base=all.filter(e=>!q||norm(e.n+" "+e.stv).includes(q));
   const st=S.tf.el||{}; const list=tfApply("el",base,cols); if(!st.s) list.sort((a,b)=>codeOf(a)-codeOf(b)||a.n.localeCompare(b.n,"fr"));
   TF_REG.el={cols,rows:base};
   return `<button class="back" data-go="biblio">‹ Bibliothèque</button><h1>Tableau des éléments · ${enginName(S.engin)}</h1>${enginBar()}
   <input class="inp" id="etQ" data-keep type="search" placeholder="Rechercher un nom ou un code" value="${esc(S.etQ||"")}" aria-label="Rechercher">
+  <div class="row"><button class="btn primary" data-eladd>+ Ajouter un élément</button></div>
   <div class="row small muted"><span style="flex:1">${list.length} élément${list.length>1?"s":""} sur ${all.length}. Touche l'entête d'une colonne pour trier ou filtrer. Les lignes jaunes portent le même nom qu'un autre élément.</span>${tfReset("el")}</div>
   <div class="tscroll"><table class="tbl etbl"><thead><tr>${cols.map(c=>th("el",c,c.k==="code"?"stick":"")).join("")}<th></th></tr></thead><tbody>
-  ${list.map(e=>`<tr class="${isDup(e)?"dupr":""}${e.hide?" hidr":""}"><td class="stick"><input class="cell code" inputmode="numeric" data-elcell="${e.id}|stv" value="${esc(e.stv||"")}" aria-label="Code"></td>
+  ${list.map(e=>`<tr class="${isDup(e)&&!e.del?"dupr":""}${e.hide?" hidr":""}${e.del?" delr":""}"><td class="stick"><input class="cell code" inputmode="numeric" data-elcell="${e.id}|stv" value="${esc(e.stv||"")}" aria-label="Code"></td>
    <td class="wide"><textarea class="cell grow" rows="1" data-elcell="${e.id}|n" aria-label="Nom">${esc(e.n)}</textarea></td>
    <td><select class="cell" data-elcell="${e.id}|fam" aria-label="Famille" style="min-width:150px">${famKeys(S.engin).map(k=>`<option value="${esc(k)}" ${famKey(e)===k?"selected":""}>${esc(famName(S.engin,k))}</option>`).join("")}<option value="__new">+ Nouvelle famille…</option></select></td>
    <td><select class="cell" data-elcell="${e.id}|v" aria-label="Valeur"><option value="">-</option>${["B","L","4","5","6","7"].map(v=>`<option ${e.v===v?"selected":""}>${v}</option>`).join("")}</select></td>
    <td><input class="cell" style="width:96px" data-elcell="${e.id}|cats" value="${esc(cats(e))}" placeholder="C1 C2" aria-label="Catégories"></td>
-   <td class="small">${e.x?"EST":"Programme"}</td>
+   <td class="small">${e.cu?"Ajouté":e.x?"EST":"Programme"}</td>
    <td class="small">${etat(e)==="OK"?`<span class="muted">OK</span>`:esc(etat(e))}</td>
    <td style="text-align:center"><input type="checkbox" data-elcell="${e.id}|hide" ${e.hide?"checked":""} aria-label="Masquer" style="width:20px;height:20px"></td>
-   <td><a class="btn link" href="#biblio--el-${e.id}" aria-label="Fiche">›</a></td></tr>`).join("")}</tbody></table></div>`;
+   <td style="white-space:nowrap">${e.del?`<button class="btn" data-elrestore="${e.id}">Restaurer</button>`:`<a class="btn link" href="#biblio--el-${e.id}" aria-label="Fiche">Fiche ›</a><button class="btn icon" data-eldel="${e.id}" aria-label="Supprimer ${esc(e.n)}" title="Supprimer">🗑</button>`}</td></tr>`).join("")}</tbody></table></div>`;
 }
 function saveElCell(id,field,val){ const e=BY[id]; if(!e) return; const cur={n:e.n,stv:e.stv,v:e.v,cats:(e.c||[]).filter(x=>/^C\d$/.test(x)).join(" ")};
   const k="el_"+id; const base={...(CT(k)||{})};
@@ -932,7 +958,7 @@ function vTree(){
   const W=Math.max(lay.W,...set.map(e=>P[e.id][0]+TN.w+TN.pad)), H=Math.max(lay.H,...set.map(e=>P[e.id][1]+TN.h+TN.pad));
   S._tree={P,W,H,ids:new Set(set.map(e=>e.id))};
   const sel=S.treeSel&&S._tree.ids.has(S.treeSel)?BY[S.treeSel]:null; const sp=sel?new Set(preOf(sel.id)):new Set(), sn=sel?new Set(nextOf(sel.id).map(e=>e.id)):new Set();
-  const cls=e=>[e.ghost?"ghost":"",sel?(e.id===sel.id?"sel":sp.has(e.id)?"pre":sn.has(e.id)?"nxt":"dim"):""].join(" ");
+  const cls=e=>[e.ghost?"ghost":"",sel?(e.id===sel.id?"tsel":e.id===S.treePick?"target":sp.has(e.id)?"pre":sn.has(e.id)?"nxt":"dim"):""].join(" ");
   if(!S.tz) S.tz=innerWidth<600?.7:1; const z=S.tz; const ed=isAdmin()&&S.treeEdit;
   const node=e=>`<div class="tnode ${cls(e)}" data-tn="${e.id}" style="left:${P[e.id][0]}px;top:${P[e.id][1]}px"><span class="code">${/^\d{5}$/.test(e.stv||"")?e.stv:e.base?"Base":""} <b>${valTag(e)}</b></span><span class="tn" title="${esc(e.n)}">${esc(e.n)}</span></div>`;
   const edge=(p,c)=>{ const a=P[p], b=P[c]; if(!a||!b) return ""; const x1=a[0]+TN.w,y1=a[1]+TN.h/2,x2=b[0],y2=b[1]+TN.h/2,mx=(x1+x2)/2; const hl=sel&&(sel.id===p||sel.id===c); const on=S.treeEdge===p+">"+c;
@@ -940,7 +966,7 @@ function vTree(){
     return `<path d="${d}" class="${hl?"hl":""} ${on?"on":""}" marker-end="url(#ar${hl||on?"h":""})"/><path d="${d}" class="hit" data-edge="${p}>${c}"/>`; };
   const edges=set.map(e=>preOf(e.id).filter(p=>S._tree.ids.has(p)).map(p=>edge(p,e.id)).join("")).join("");
   const ck=isAdmin()?treeChecks():[];
-  const hint=ed?(sel?`Touche un autre élément pour l'ajouter (ou le retirer) comme <b>${S.treeDir==="next"?"élément suivant":"prérequis"}</b>.`:"Touche l'élément à modifier. Glisse une case pour la déplacer."):(sel?"":"Touche un élément pour voir ses liens.");
+  const hint=ed?(sel?`Touche un autre élément pour le relier à celui-ci (prérequis ou suivant), ou pour retirer le lien.`:"Touche l'élément à modifier. Glisse une case pour la déplacer."):(sel?"":"Touche un élément pour voir ses liens.");
   return `<div class="tbar">
    <div class="tbox"><div class="row" style="flex-wrap:nowrap"><button class="btn icon" data-go="biblio" aria-label="Retour à la bibliothèque">‹</button><b class="ttl">Arbre</b>
     <select class="sel" id="treeEngin" aria-label="Engin" style="flex:1;min-width:0;max-width:260px;width:auto;min-height:40px;padding:4px 8px">${ENGINS.map(([k,l])=>`<option value="${k}" ${k===S.engin?"selected":""}>${l}</option>`).join("")}</select>
@@ -949,9 +975,9 @@ function vTree(){
   </div>
   <div class="tzbar"><button class="btn icon" data-tz="1" aria-label="Zoomer">+</button><button class="btn icon xs" data-tz="0" aria-label="Taille réelle">${Math.round(z*100)}%</button><button class="btn icon" data-tz="-1" aria-label="Dézoomer">−</button><button class="btn icon" data-tz="fit" aria-label="Tout voir" title="Tout voir">⤢</button></div>
   <div class="tpanel">
-   ${ed&&sel?`<div class="tbox"><div class="row"><b class="small" style="flex:1;min-width:0">${esc(sel.n)}</b><button class="btn icon" data-tsel="" aria-label="Désélectionner">✕</button></div>
-     <div class="row small">Ajouter comme <div class="seg" style="width:auto;grid-template-columns:1fr 1fr"><button data-tdir="pre" aria-pressed="${S.treeDir!=="next"}" class="s-pre"><span class="dot pre"></span>Prérequis</button><button data-tdir="next" aria-pressed="${S.treeDir==="next"}" class="s-nxt"><span class="dot nxt"></span>Suivant</button></div></div>
-     <span class="xs muted">${hint}</span></div>`:""}
+   ${ed&&sel&&S.treePick&&BY[S.treePick]?(()=>{ const pk=BY[S.treePick]; const linked=preOf(sel.id).includes(pk.id)||preOf(pk.id).includes(sel.id); return `<div class="tbox tpick"><span class="small">Relier <b>${esc(pk.n)}</b> et <b>${esc(sel.n)}</b> :</span>
+     <div class="tpk"><button class="btn" data-tact="pre"><span class="dot pre"></span>« ${esc(pk.n.slice(0,30))} » est un prérequis</button><button class="btn" data-tact="next"><span class="dot nxt"></span>« ${esc(pk.n.slice(0,30))} » est un élément suivant</button>${linked?`<button class="btn danger" data-tact="del">Retirer le lien</button>`:""}<button class="btn link" data-tact="no">Annuler</button></div></div>`; })()
+   :ed&&sel?`<div class="tbox"><div class="row"><b class="small" style="flex:1;min-width:0">${esc(sel.n)}</b><span class="xs muted"><span class="dot pre"></span>${sp.size} · <span class="dot nxt"></span>${sn.size}</span><button class="btn icon" data-tsel="" aria-label="Désélectionner">✕</button></div><span class="xs muted">${hint}</span></div>`:""}
    ${S.treeEdge&&ed?(()=>{ const [p,c]=S.treeEdge.split(">"); return `<div class="tbox row"><span class="small" style="flex:1">« ${esc(BY[p].n.slice(0,34))} » → « ${esc(BY[c].n.slice(0,34))} »</span><button class="btn danger" data-edgedel>Supprimer le lien</button></div>`; })():""}
    ${sel&&!ed?`<div class="tbox row"><b class="small" style="flex:1;min-width:0">${esc(sel.n)}</b><span class="xs muted"><span class="dot pre"></span>${sp.size} prérequis · <span class="dot nxt"></span>${sn.size} suivant${sn.size>1?"s":""}</span><button class="btn" data-go="biblio--el-${sel.id}">Fiche</button></div>`:""}
    ${ed&&!sel&&!S.treeEdge?`<div class="tbox row"><span class="xs muted" style="flex:1">${hint}</span>${CT(treeKey())?`<button class="btn" data-treset>Réorganiser</button>`:""}<button class="pill" data-tall aria-pressed="${!!S.treeAll}">Tout le catalogue EST</button>${ck.length?`<button class="btn" data-tchk>⚠️ ${ck.length}</button>`:""}</div>`:""}
@@ -1009,12 +1035,15 @@ document.addEventListener("pointerup",e=>{ if(!TD) return; const d=TD; TD=null;
 });
 function treeTap(id){
   S.treeEdge=null;
-  if(!S.treeEdit||!S.treeSel||S.treeSel===id){ S.treeSel=S.treeSel===id?null:id; render(); return; }
-  const sel=S.treeSel; const [child,parent]=S.treeDir==="next"?[id,sel]:[sel,id];
+  if(!S.treeEdit||!S.treeSel||S.treeSel===id){ S.treeSel=S.treeSel===id?null:id; S.treePick=null; render(); return; }
+  S.treePick=id; render(); /* deuxième élément touché : on demande quel lien créer */
+}
+function treeAct(kind){
+  const a=S.treeSel, b=S.treePick; if(!a||!b) return; S.treePick=null;
   const save=(c,arr)=>store.set("content","el_"+c,{...(CT("el_"+c)||{}),pre:arr});
-  if(preOf(child).includes(parent)){ save(child,preOf(child).filter(p=>p!==parent)); toast("Lien retiré"); }
-  else if(preOf(parent).includes(child)){ save(parent,preOf(parent).filter(p=>p!==child)); toast("Lien retiré"); }
-  else treeLink(parent,child);
+  if(kind==="del"){ if(preOf(a).includes(b)) save(a,preOf(a).filter(p=>p!==b)); if(preOf(b).includes(a)) save(b,preOf(b).filter(p=>p!==a)); toast("Lien retiré"); return; }
+  if(kind==="pre"){ if(preOf(b).includes(a)) save(b,preOf(b).filter(p=>p!==a)); treeLink(b,a); }
+  if(kind==="next"){ if(preOf(a).includes(b)) save(a,preOf(a).filter(p=>p!==b)); treeLink(a,b); }
 }
 function vFichePo(pid){
   const p=posteOf(pid); const used=minimalEls(ALLE.filter(e=>postesIds(e.id).includes(pid)&&(e.a==="sol"||Array.isArray(elC(e.id).postes))));
@@ -1137,7 +1166,7 @@ function vEdit(kind,id){
   return `<button class="back" data-go="${back}">‹ Annuler</button><header class="hero"><div class="row"><span class="tag">Modification</span></div><h1>${esc(title||"Sans nom")}</h1></header>
   ${kind==="el"?body.replace("__MEDIA__",edMedia(d)):body+edMedia(d)}
   <section class="card"><h2><span aria-hidden="true">💬</span>Remarques de relecture</h2>${fArea("rev","Ce qui ne va pas, à corriger ou à appliquer aussi aux autres fiches (visible seulement par l'admin)",d.rev,"Ex. trop long ; on dit plutôt « … » ; il manque la parade")}</section>
-  <div class="row sticky"><button class="btn primary" id="edSave">Enregistrer</button><button class="btn" data-go="${back}">Annuler</button>${CT(ed.key)?`<button class="btn link danger" id="edReset">Annuler toutes mes modifications</button>`:""}</div>`;
+  <div class="row sticky"><button class="btn primary" id="edSave">Enregistrer</button><button class="btn" data-go="${back}">Annuler</button>${kind==="el"?`<button class="btn danger" data-eldel="${id}" data-after="biblio--elements">Supprimer l'élément</button>`:""}${CT(ed.key)?`<button class="btn link danger" id="edReset">Annuler toutes mes modifications</button>`:""}</div>`;
 }
 function edSave(){
   const ed=S.ed; if(!ed) return; const d=ed.d, key=ed.key; const clean=a=>lines(a);
@@ -1374,6 +1403,9 @@ document.addEventListener("click",e=>{
   if(t.dataset.fam){ S.fam=t.dataset.fam; render(); return; }
   if(t.dataset.max){ S.maxSize=+t.dataset.max; saveUi(); render(); return; }
   if(t.dataset.level){ S.level=t.dataset.level; saveUi(); render(); return; }
+  if(t.hasAttribute("data-eladd")){ addElBox(); return; }
+  if(t.dataset.eldel){ delEl(t.dataset.eldel,t.dataset.after||null); return; }
+  if(t.dataset.elrestore){ const k="el_"+t.dataset.elrestore; store.set("content",k,{...(CT(k)||{}),del:null}); toast("Élément restauré"); return; }
   if(t.dataset.famren){ const [a,k]=t.dataset.famren.split("|"); famRenameBox(a,k); return; }
   if(t.dataset.famord){ const [k,d]=t.dataset.famord.split("|"); const ks=famKeys(S.engin); const i=ks.indexOf(k), j=i+ +d; if(i<0||j<0||j>=ks.length) return; [ks[i],ks[j]]=[ks[j],ks[i]]; saveFams({o:{...(FAMS().o||{}),[S.engin]:ks}}); return; }
   if(t.hasAttribute("data-famreset")){ const o={...(FAMS().o||{})}; delete o[S.engin]; saveFams({o}); return; }
@@ -1403,7 +1435,7 @@ document.addEventListener("click",e=>{
   if(t.dataset.engin){ S.engin=t.dataset.engin; S.fam="Tous"; try{ localStorage.setItem("getuma-engin",S.engin); }catch(x){} render(); return; }
   if(t.dataset.tfreset){ delete S.tf[t.dataset.tfreset]; saveTf(); render(); return; }
   if(t.dataset.tz!==undefined){ if(t.dataset.tz==="fit"){ const cv=$("#tcanvas"); const T=S._tree; if(cv&&T){ S.tz=Math.max(.3,Math.min(1,Math.floor((cv.clientWidth-80)/T.W*20)/20)); } render(); return; } const v=+t.dataset.tz; S.tz=v===0?1:Math.min(1.6,Math.max(.3,Math.round(((S.tz||1)+v*.2)*10)/10)); render(); return; }
-  if(t.dataset.tdir){ S.treeDir=t.dataset.tdir; render(); return; }
+  if(t.dataset.tact){ if(t.dataset.tact==="no"){ S.treePick=null; render(); } else treeAct(t.dataset.tact); return; }
   if(t.dataset.tchk!==undefined){ S.treeChk=!S.treeChk; render(); return; }
   if(t.dataset.tall!==undefined){ S.treeAll=!S.treeAll; render(); return; }
   if(t.dataset.treset!==undefined){ store.del("content",treeKey()); toast("Arbre réorganisé"); return; }

@@ -101,6 +101,10 @@ L'historique Git conserve l'ancien site (dernier commit : e9f782c).
   Famille, Valeur, Programme, Origine, État (Doublon / Sans code / Modifié), Masqué ; saisie `saveElCell`. Identité éditable aussi dans l'éditeur
   (`elIdent` : n, stv, v, c ; valeurs d'origine n0/stv0/v0/c0 dans `syncEls`). Un nom modifié REMPLACE le nom (pas de double nom
   affiché) ; à chaque export « Mes corrections », intégrer les nouveaux noms dans RAW pour qu'ils deviennent l'origine.
+- Ajouter / supprimer des éléments (30.11.2026, admin) : « + Ajouter un élément » (Biblio › Éléments, tableau des éléments) crée
+  `content.el_u{uid}` avec `new:{a,n}` + stv, v, c, fam ; `syncEls` ajoute ces éléments à ALLE/BY (`e.cu`) et les retire si le doc disparaît.
+  Supprimer (🗑 dans le tableau, bouton dans l'éditeur, `delEl`) : élément ajouté = doc effacé ; élément d'origine = `del:1`
+  (masqué partout, barré dans le tableau, bouton « Restaurer »). `preOf` ignore les éléments supprimés ou inconnus.
 - Éditeur d'élément : sections dans l'ordre de la fiche affichée (identité, médias, présentation, objectifs, phases, progression,
   erreurs, exercices d'apprentissage, préparation physique, checklist, remarques de relecture).
 - Familles d'éléments (25.11.2026) : clé interne stable `famKey(e)` (FAM pour le Sol, famille EST sinon ; `content.el_X.fam` déplace un
@@ -115,8 +119,9 @@ L'historique Git conserve l'ancien site (dernier commit : e9f782c).
 - Arbre de progression (Biblio › Arbre), refait le 25.11.2026 : tableau blanc plein écran (`.wrap.board`, fond pointillé,
   barre d'outils flottante `.tbar`, zoom `.tzbar` dont ⤢ = ajuster à la largeur, panneau bas `.tpanel`). Flux de gauche à droite.
   `treeLayout` : un petit arbre par groupe d'éléments reliés, ordre par barycentres ; éléments sans lien en grille en bas.
-  Liens : comme avant (choix d'Hippolyte) : mode « Modifier », toucher un élément, choisir « Prérequis » ou « Suivant » (`S.treeDir`),
-  puis toucher un autre élément = ajoute ou retire le lien (`treeTap`, boucles refusées). Toucher un lien = « Supprimer le lien ».
+  Liens (30.11.2026) : mode « Modifier », toucher un élément A puis un élément B : un petit menu propose « B est un prérequis »,
+  « B est un élément suivant », « Retirer le lien » (`treeTap` → `S.treePick`, `treeAct`, boucles refusées). Classe du nœud choisi :
+  `.tsel` (PAS `.sel`, déjà utilisée par les menus déroulants : le nœud s'étirait sur toute la largeur). Toucher un lien = « Supprimer le lien ».
   Glisser une case la déplace (positions dans `content.tree_{hash(engin|famille)}`), « Réorganiser » efface les positions.
   Souris : glisser le fond = se déplacer, Ctrl + molette = zoom. Vérifications automatiques derrière le bouton ⚠️.
 - Postes « Pour : » et « Utilisé pour » : seulement les éléments dont aucun prérequis (direct ou indirect) n'est déjà listé (`minimalEls`).
