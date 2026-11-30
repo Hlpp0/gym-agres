@@ -173,6 +173,16 @@ L'historique Git conserve l'ancien site (dernier commit : e9f782c).
 - Préparation physique = liste d'exercices de la bibliothèque (lien obligatoire, 4e colonne = id), jamais un tableau sans lien.
   Si l'exercice n'existe pas, le créer dans exercices.json avec `auteur:"GETUMA"` et un id `g-…`.
 - « Checklist de validation » remplacée par « Exigences FSG » (points importants du programme).
+- Liens internes façon Obsidian dans tous les textes : `[[Nom]]`, `[[id|texte]]` (élément, exercice ou poste ; `md()`, `wlFind`).
+  Survol à la souris = aperçu (`pvHTML`). Dans l'éditeur, taper `[[` ouvre la liste des pages (`wbUpdate`). Préférer `[[id|texte]]`
+  dans le code (les noms peuvent changer). Analyse technique en 2 colonnes sur grand écran (`.ana`).
+- Chaque fiche d'élément suit le squelette de la Chandelle (décision du 30.11.2026) : Présentation, Analyse technique, Décomposition,
+  Progression (prérequis techniques + physiques liés), Erreurs, Exercices d'apprentissage (postes), Préparation physique (exercices
+  de la bibliothèque seulement : sélecteur dans l'éditeur, « + Créer un nouvel exercice »), Exigences FSG.
+- Versions d'origine : une fiche de FICHE_DEF peut porter `ver` (AAAA-MM-JJTHH, UTC). Les textes enregistrés dans `content` avant
+  cette version (`edAt` absent ou plus ancien) sont ignorés (`FICHE_TXT`, `elC`) : sert quand Claude intègre une correction.
+  L'éditeur n'enregistre plus que les champs qui diffèrent de l'origine (+ `edAt`). L'éditeur attend le chargement des exercices.
+- Exercices créés dans l'app : `content.ex_g{uid}` avec `new:{n,type,zone,niv}` (`newExBox`, `syncEx`), `auteur:"GETUMA"`.
 
 ## Interface (décisions du 25.11.2026)
 - Préférences d'Hippolyte : contenu large (`.wrap` max 1080 px, marges 14 px sur mobile, `.wide` sans limite pour les tableaux),
