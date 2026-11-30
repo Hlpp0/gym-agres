@@ -157,8 +157,22 @@ L'historique Git conserve l'ancien site (dernier commit : e9f782c).
   d'origine), 2) tire de ses corrections les règles générales (vocabulaire, longueur, ordre, contenu manquant) et les applique
   aux autres fiches, 3) note ces règles ici (section « Règles de rédaction des fiches »).
 
-## Règles de rédaction des fiches
-- (à compléter à partir des corrections d'Hippolyte)
+## Règles de rédaction des fiches (tirées de la correction de la Chandelle, 30.11.2026)
+- Fiche de référence : e54 « Chandelle -- » (nom officiel FSG ; le programme C1 dit « Bougie, rouler en avant à la station, bras en haut »).
+- Présentation : ton professionnel, pas enfantin. 1) définition précise de la position ; 2) rôle de l'élément (ce qu'il apprend : posture,
+  alignement, gainage…) ; 3) ce qu'il prépare (éléments suivants). Pas de métaphores pour enfants (« tes pieds touchent le plafond »).
+- Consigne clé (ex-« Pour le gymnaste ») : sobre et technique, ou rien. À valider avec Hippolyte.
+- « Analyse technique » = une section avec 2 sous-parties : Objectifs pédagogiques (**verbe à l'infinitif en gras** + complément)
+  et Points clés techniques (« Titre : détail », 4 points environ : grandissement, alignement, contrôle, engagement musculaire).
+- Décomposition du mouvement : phases détaillées dès la position de départ (6 pour la Chandelle), format
+  Phase | Action | Posture | Regard | Consigne ; mentionner « (critère officiel) » quand c'est une exigence FSG. Une image par
+  phase (`phImg`, dessins à venir) affichée au-dessus des informations.
+- Prérequis physiques : Qualité physique | Détail | Exercice lié (lien vers un exercice de la bibliothèque).
+- Erreurs : Erreur | Phase | Cause probable | Correction concrète (souvent une action du coach).
+- Exercices d'apprentissage (postes) = situations éducatives (culbuto, chandelle contre un mur…).
+- Préparation physique = liste d'exercices de la bibliothèque (lien obligatoire, 4e colonne = id), jamais un tableau sans lien.
+  Si l'exercice n'existe pas, le créer dans exercices.json avec `auteur:"GETUMA"` et un id `g-…`.
+- « Checklist de validation » remplacée par « Exigences FSG » (points importants du programme).
 
 ## Interface (décisions du 25.11.2026)
 - Préférences d'Hippolyte : contenu large (`.wrap` max 1080 px, marges 14 px sur mobile, `.wide` sans limite pour les tableaux),
