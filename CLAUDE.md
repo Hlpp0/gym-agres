@@ -177,6 +177,21 @@ L'historique Git conserve l'ancien site (dernier commit : e9f782c).
 - Évaluation rapide : glisser une rangée `[data-sw]` vers la droite = statut suivant, vers la gauche = précédent (page élément et fiche gymnaste).
 - Attention : ne jamais réutiliser la classe `.wrap` (conteneur principal) sur un autre élément.
 
+## Carnet, sauvegarde, nom courant (30.11.2026)
+- Carnet de corrections (Entraînement › Carnet, route `notes`, `vNotes`) : collection serveur `notes` (mêmes droits que `sessions`, par
+  `groupId`). Note = {groupId, date, ts, text, refs:[{t:"g"|"e",id,l}], gyms[], els[], where: warm|prepa|tech, done, by}.
+  Saisie avec autocomplétion `@` (gymnastes du groupe + éléments ; `mentionCands`, `mentionPick`, sans re-rendu). Tableau filtrable (`notes`).
+  `buildPlan` reprend les notes « à travailler » des présents : warm → bloc Échauffement (+ éducatif = 1er poste), tech → atelier du même
+  élément (sinon bloc principal), prepa → bloc final « Préparation physique ciblée et retour au calme » (+ exercice `suggestEx`).
+  Aujourd'hui affiche « Corrections à reprendre ».
+- Évaluer depuis la séance : bouton « ✓ Évaluer les présents » sur chaque atelier d'une séance enregistrée (`data-evfrom`) → page de
+  l'élément filtrée sur les présents du jour (`S.evDate`, bandeau « Tout le groupe »).
+- Sauvegarde : Réglages › Sauvegarde (`backupNow`, JSON complet hors comptes) + « Restaurer depuis un fichier… » (admin, `restoreFile`,
+  remplace les documents de la sauvegarde, garde le reste). Rappel sur Aujourd'hui si aucune sauvegarde depuis 7 jours (localStorage `getuma-lastbackup`).
+- Nom courant : `content.el_X.nc` (ex. « Flic »). `syncEls` : `e.no` = nom officiel, `e.nc` = nom courant, `e.n` = nc sinon officiel
+  (affiché partout). Tableau des éléments : colonnes « Nom officiel » et « Nom courant » ; fiche : « Nom officiel : … » sous le titre.
+  Les recherches portent sur les deux noms.
+
 ## Conventions importantes
 - Langue : tout en français. Jamais de tiret long (em dash) dans les textes.
 - Terminologie : "appui renversé" (jamais ATR ou Handstand).

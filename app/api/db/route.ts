@@ -6,12 +6,13 @@ import { csrfOk, getUser, publicUser, type User } from "@/lib/auth";
 // Droits : l'admin voit et modifie tout. Un coach voit les sociétés de son compte (user.clubs)
 // et peut modifier les gymnastes, séances et présences de leurs groupes. Sociétés et groupes : admin seulement.
 // Un gymnaste peut appartenir à plusieurs groupes, y compris de sociétés différentes (champ groupIds).
+// Carnet de corrections (notes/{id}) : mêmes droits que les séances (groupe du coach).
 // Bibliothèque (content/{el_|po_|ex_}{id}) : modifiable par l'admin seulement, lisible par tous.
 // Un coach ne voit que les groupes de ses sociétés dans groupIds ; les autres sont conservés côté serveur.
 
 export const dynamic = "force-dynamic";
 
-const COLS = ["clubs", "groups", "gymnasts", "sessions", "attendance", "content"] as const;
+const COLS = ["clubs", "groups", "gymnasts", "sessions", "attendance", "notes", "content"] as const;
 type Col = (typeof COLS)[number];
 const ID = /^[A-Za-z0-9_-]{1,64}$/;
 const docPath = (col: string, id: string) => `db/${col}/${id}.json`;
@@ -60,7 +61,7 @@ async function bump(startRev: string) {
 }
 
 async function readAll(): Promise<All> {
-  const out: All = { clubs: {}, groups: {}, gymnasts: {}, sessions: {}, attendance: {}, content: {} };
+  const out: All = { clubs: {}, groups: {}, gymnasts: {}, sessions: {}, attendance: {}, notes: {}, content: {} };
   const paths = await listPaths("db/");
   await Promise.all(
     paths.map(async (p) => {
@@ -140,6 +141,7 @@ export async function GET(req: Request) {
       ),
       sessions: pick("sessions", (_, d) => groupIds.has(String(d.groupId))),
       attendance: pick("attendance", (_, d) => groupIds.has(String(d.groupId))),
+      notes: pick("notes", (_, d) => groupIds.has(String(d.groupId))), // carnet de corrections, par groupe
       content: all.content, // fiches modifiées par l'admin (éléments, postes, exercices) : lisibles par tous les comptes actifs
       members: await members(clubIds),
       rev,
@@ -181,7 +183,7 @@ async function applyOp(op: Op, u: User, all: All) {
       }
     }
   }
-  if (op.col === "sessions" || op.col === "attendance") {
+  if (op.col === "sessions" || op.col === "attendance" || op.col === "notes") {
     // Le document existant ET la nouvelle version doivent rester dans un groupe autorisé.
     const cur = all[op.col][op.id];
     if (cur && !groupIds.has(String(cur.groupId))) throw new HttpError(403, "forbidden");

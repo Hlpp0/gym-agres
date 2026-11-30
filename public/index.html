@@ -106,7 +106,7 @@ body.boardmode{overflow:hidden}
 .sync{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--soft);color:var(--muted);white-space:nowrap;flex:none}
 .sync i{width:8px;height:8px;border-radius:50%;background:#4f9768}.sync.wait i{background:#e0a030;animation:pulse 1s infinite}.sync.off{background:#fdecc8;color:#8a5a00}.sync.off i{background:#d9822b}
 @keyframes pulse{50%{opacity:.3}}
-.tnav{width:100%;grid-template-columns:repeat(3,1fr)}.tnav button{padding:10px 0;font-size:14px;font-weight:600}.tnav button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.tnav{width:100%;grid-template-columns:repeat(4,1fr)}.tnav button{padding:10px 0;font-size:14px;font-weight:600}.tnav button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .home{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 
 .rtbl th{vertical-align:bottom}.rtbl th.eh{width:96px;min-width:96px;max-width:96px;white-space:normal}.rtbl .thf.twrap{width:84px}.thf.twrap{white-space:normal;display:block;font-size:11px;line-height:1.25;font-weight:500;color:var(--ink)}.thf.twrap .code{display:block;font-family:ui-monospace,Menlo,monospace;color:var(--muted)}
@@ -116,6 +116,13 @@ body.boardmode{overflow:hidden}
 .ccat{display:grid;gap:8px}.ccrow{display:grid;grid-template-columns:34px minmax(60px,1fr) auto;gap:4px 10px;align-items:center;padding:6px 8px;border-radius:8px}.ccrow .tag{grid-column:2/-1;justify-self:start}.ccrow.cur{background:var(--soft)}.ccrow.nxt{background:#f4f9f5}.ccrow .bar{height:10px;border-radius:5px}
 .selbar .btn,.revbar .btn{min-height:40px}
 .pen{all:unset;cursor:pointer;font-size:13px;opacity:.45;padding:0 4px;vertical-align:middle}.pen:hover,.pen:focus-visible{opacity:1}
+
+.mwrap{position:relative}.mbox{position:absolute;left:0;right:0;top:100%;z-index:40;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12);margin-top:4px;max-height:300px;overflow:auto;padding:4px}
+.mopt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:center;width:100%;padding:9px 10px;border-radius:8px}.mopt.on,.mopt:hover{background:var(--hover)}
+.mention{display:inline-block;padding:0 6px;border-radius:5px;text-decoration:none;font-weight:600;line-height:1.5}.mention.mg{background:#e7f1fb;color:#174a7a}.mention.me{background:var(--s3);color:var(--s3i)}
+.ntbl td.ntxt{min-width:260px;white-space:normal;padding:8px}.ntbl td.small{padding:8px;white-space:normal;min-width:90px}.ntbl td.nowrap{white-space:nowrap}.ntbl tr.donr td{opacity:.55}.ntbl tr.donr td:nth-last-child(2){opacity:1}
+.corr{border-left:3px solid #e0a030;background:#fffaf0;border-radius:0 8px 8px 0;padding:8px 10px;display:grid;gap:6px}
+.bk{border-color:#cfe3f7;background:linear-gradient(#f5faff,var(--bg))}
 .tip{background:var(--soft);border-radius:10px;padding:8px 10px;line-height:1.5}
 .selbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--soft);border-radius:10px;padding:8px 10px}.selbar .btn{margin-left:auto;min-height:34px;padding:4px 12px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 4px 0 2px}.dot.pre{background:#2383e2}.dot.nxt{background:var(--s3i)}
 .card ol a,.card p a{color:var(--ink);text-decoration-color:var(--line);text-underline-offset:3px}
@@ -262,7 +269,7 @@ function syncEls(){
   for(const k in cont){ const c=cont[k]; if(!k.startsWith("el_")||!c||!c.new) continue; const id=k.slice(3); if(!BY[id]){ const e={id,a:c.new.a,n:c.new.n,c:[],stv:"",s:"",v:"",h:/--/.test(c.new.n),cu:1}; ALLE.push(e); BY[id]=e; } }
   for(let i=ALLE.length-1;i>=0;i--){ const e=ALLE[i]; if(e.cu&&!(cont["el_"+e.id]&&cont["el_"+e.id].new)){ ALLE.splice(i,1); delete BY[e.id]; } }
   for(const e of ALLE){ if(e.n0===undefined){ e.n0=e.n; e.stv0=e.stv||""; e.v0=e.v||""; e.c0=e.c||[]; } const c=S.content&&S.content["el_"+e.id];
-  e.n=(c&&c.n)||e.n0; e.stv=c&&c.stv!=null?c.stv:e.stv0; e.v=c&&c.v!=null?c.v:e.v0; e.c=c&&Array.isArray(c.c)?c.c:e.c0; e.del=!!(c&&c.del); e.hide=!!(c&&c.hide)||e.del; }
+  e.no=(c&&c.n)||e.n0; e.nc=(c&&c.nc)||""; e.n=e.nc||e.no; e.stv=c&&c.stv!=null?c.stv:e.stv0; e.v=c&&c.v!=null?c.v:e.v0; e.c=c&&Array.isArray(c.c)?c.c:e.c0; e.del=!!(c&&c.del); e.hide=!!(c&&c.hide)||e.del; }
   FAMREV={}; for(const e of ALLE){ const k=famKey(e); (FAMREV[e.a]=FAMREV[e.a]||{})[famName(e.a,k)]=k; } }
 /* identité d'un élément (nom, code, valeur, catégories) : on n'enregistre que ce qui diffère de l'origine */
 function elIdent(e,{n,stv,v,cats}){ const o={}; n=String(n||"").trim().slice(0,160); stv=String(stv||"").replace(/\D/g,"").slice(0,5); v=String(v||"");
@@ -312,7 +319,7 @@ function toast(msg){ document.querySelectorAll(".toast").forEach(t=>t.remove());
 function confirmBox(msg,label,fn){ const m=document.createElement("div"); m.className="modal"; m.innerHTML=`<section role="dialog" aria-modal="true"><p style="margin:0">${esc(msg)}</p><div class="row" style="justify-content:flex-end"><button class="btn" data-no>Annuler</button><button class="btn primary" data-yes>${esc(label)}</button></div></section>`; m.addEventListener("click",e=>{ if(e.target===m||e.target.closest("[data-no]")) m.remove(); if(e.target.closest("[data-yes]")){ m.remove(); fn(); } }); document.body.appendChild(m); }
 
 /* ---------- état ---------- */
-const S={extra:false,content:{},ed:null,engin:ENGINS.some(x=>x[0]===S0_ENGIN)?S0_ENGIN:"sol",clubs:{},groups:{},gymnasts:{},sessions:{},attendance:{},members:{},presDate:null,me:null,authView:"login",groupId:null,level:"base",fam:"Tous",maxSize:6,mode:"loading",canWrite:true,plan:null,showAll:false};
+const S={extra:false,content:{},ed:null,engin:ENGINS.some(x=>x[0]===S0_ENGIN)?S0_ENGIN:"sol",clubs:{},groups:{},gymnasts:{},sessions:{},attendance:{},notes:{},members:{},presDate:null,me:null,authView:"login",groupId:null,level:"base",fam:"Tous",maxSize:6,mode:"loading",canWrite:true,plan:null,showAll:false};
 try{ const p=JSON.parse(localStorage.getItem("getuma-ui2")||"{}"); Object.assign(S,{groupId:p.groupId||null,level:p.level||"base",maxSize:p.maxSize||6}); }catch(e){}
 const saveUi=()=>{ try{ localStorage.setItem("getuma-ui2",JSON.stringify({groupId:S.groupId,level:S.level,maxSize:S.maxSize})); }catch(e){} };
 
@@ -321,7 +328,7 @@ const LS={get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v)
 let OUTBOX=LS.get("getuma-outbox",[]); let flushing=false; S.lastSync=LS.get("getuma-lastsync",null); S.me=LS.get("getuma-me",null);
 function deepMerge(a,b){ const o={...(a||{})}; for(const k in b){ const v=b[k]; o[k]=(v&&typeof v==="object"&&!Array.isArray(v)&&o[k]&&typeof o[k]==="object"&&!Array.isArray(o[k]))?deepMerge(o[k],v):v; } return o; }
 function applyLocal(op){ const c={...S[op.col]}; if(op.op==="del") delete c[op.id]; else c[op.id]=op.op==="patch"?deepMerge(c[op.id],op.data):op.data; S[op.col]=c; }
-const saveCache=()=>{ LS.set("getuma-cache",{content:S.content,clubs:S.clubs,groups:S.groups,gymnasts:S.gymnasts,sessions:S.sessions,attendance:S.attendance,members:S.members}); LS.set("getuma-me",S.me); };
+const saveCache=()=>{ LS.set("getuma-cache",{content:S.content,clubs:S.clubs,groups:S.groups,gymnasts:S.gymnasts,sessions:S.sessions,attendance:S.attendance,notes:S.notes,members:S.members}); LS.set("getuma-me",S.me); };
 let _sc=0; const saveCacheSoon=()=>{ clearTimeout(_sc); _sc=setTimeout(saveCache,400); };
 function queue(op){ op.qid=uid(); applyLocal(op); OUTBOX.push(op); render(); setTimeout(()=>{ LS.set("getuma-outbox",OUTBOX); saveCacheSoon(); flush(); },0); }
 const store={ set:(col,id,data)=>queue({op:"set",col,id,data}), patch:(col,id,data)=>queue({op:"patch",col,id,data}), del:(col,id)=>queue({op:"del",col,id}) };
@@ -331,9 +338,9 @@ async function call(url,method,body){ const r=await fetch(url,{method,credential
 function apiGet(){ const r=S.rev||LS.get("getuma-rev",""); const hasData=Object.keys(S.groups).length||Object.keys(S.clubs).length; return api("GET",undefined,hasData&&r?`?rev=${encodeURIComponent(r)}`:""); }
 async function api(method,body,qs=""){ const r=await call("/api/db"+qs,method,body); if(r.status===401){ toLogin(); throw new Error("auth"); } if(!r.ok) throw new Error("http "+r.status); return r.d; }
 function toLogin(){ S.mode="login"; S.authView="login"; render(); }
-function wipeLocal(){ OUTBOX=[]; ["getuma-outbox","getuma-cache","getuma-me","getuma-lastsync","getuma-rev"].forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} }); Object.assign(S,{content:{},ed:null,clubs:{},groups:{},gymnasts:{},sessions:{},attendance:{},members:{},me:null,groupId:null,rev:""}); }
+function wipeLocal(){ OUTBOX=[]; ["getuma-outbox","getuma-cache","getuma-me","getuma-lastsync","getuma-rev"].forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} }); Object.assign(S,{content:{},ed:null,clubs:{},groups:{},gymnasts:{},sessions:{},attendance:{},notes:{},members:{},me:null,groupId:null,rev:""}); }
 async function flush(){ if(flushing||!OUTBOX.length||!S.me||!navigator.onLine) return; flushing=true; try{ const batch=OUTBOX.slice(0,40); const res=await api("POST",{ops:batch}); const done=new Set(res.done); OUTBOX=OUTBOX.filter(o=>!done.has(o.qid)); LS.set("getuma-outbox",OUTBOX); S.syncErr=false; if(res.rejected&&res.rejected.length) toast("Une modification a été refusée (droits insuffisants)"); }catch(e){ if(e.message!=="auth") S.syncErr=true; } finally{ flushing=false; render(); if(OUTBOX.length&&!S.syncErr&&S.me) flush(); } }
-async function pull(){ if(!S.me||!navigator.onLine) return; try{ await flush(); const d=await apiGet(); if(OUTBOX.length) return; if(d.same){ S.me=d.me||S.me; S.lastSync=new Date().toISOString(); S.syncErr=false; if(S.mode==="loading") S.mode="shared"; return; } S.rev=d.rev||""; LS.set("getuma-rev",S.rev); Object.assign(S,{me:d.me,content:d.content||{},clubs:d.clubs||{},groups:d.groups||{},gymnasts:d.gymnasts||{},sessions:d.sessions||{},attendance:d.attendance||{},members:d.members||{}}); S.lastSync=new Date().toISOString(); LS.set("getuma-lastsync",S.lastSync); S.syncErr=false; saveCache(); if(S.mode!=="login") S.mode="shared"; render(); }catch(e){ if(e.message!=="auth"){ S.syncErr=true; if(S.mode==="loading") S.mode="shared"; render(); } } }
+async function pull(){ if(!S.me||!navigator.onLine) return; try{ await flush(); const d=await apiGet(); if(OUTBOX.length) return; if(d.same){ S.me=d.me||S.me; S.lastSync=new Date().toISOString(); S.syncErr=false; if(S.mode==="loading") S.mode="shared"; return; } S.rev=d.rev||""; LS.set("getuma-rev",S.rev); Object.assign(S,{me:d.me,content:d.content||{},clubs:d.clubs||{},groups:d.groups||{},gymnasts:d.gymnasts||{},sessions:d.sessions||{},attendance:d.attendance||{},notes:d.notes||{},members:d.members||{}}); S.lastSync=new Date().toISOString(); LS.set("getuma-lastsync",S.lastSync); S.syncErr=false; saveCache(); if(S.mode!=="login") S.mode="shared"; render(); }catch(e){ if(e.message!=="auth"){ S.syncErr=true; if(S.mode==="loading") S.mode="shared"; render(); } } }
 /* ---------- logique ---------- */
 const gGroups=g=>Array.isArray(g&&g.groupIds)?g.groupIds:(g&&g.groupId?[g.groupId]:[]);
 const gyms=()=>Object.entries(S.gymnasts).filter(([,g])=>gGroups(g).includes(S.groupId)).map(([id,g])=>({id,...g})).sort((a,b)=>(a.name||"").localeCompare(b.name||"","fr"));
@@ -354,8 +361,8 @@ function setStatus(gid,eid,s){ const d=today(); store.patch("gymnasts",gid,{st:{
 
 /* ---------- vues ---------- */
 const V=$("#view");
-const ROUTES=["accueil","evaluer","groupes","seance","presences","biblio","gymnastes"];
-const TAB_OF={accueil:"accueil",evaluer:"evaluer",seance:"entrainement",presences:"entrainement",groupes:"entrainement",biblio:"biblio",gymnastes:"gymnastes"};
+const ROUTES=["accueil","evaluer","groupes","seance","presences","notes","biblio","gymnastes"];
+const TAB_OF={accueil:"accueil",evaluer:"evaluer",seance:"entrainement",presences:"entrainement",groupes:"entrainement",notes:"entrainement",biblio:"biblio",gymnastes:"gymnastes"};
 function parse(){ const h=location.hash.slice(1); const [r,id]=h.split("--"); return {r:ROUTES.includes(r)?r:"accueil",id:id||null}; }
 const go=(r,id)=>{ location.hash=id?r+"--"+id:r; };
 const groupName=()=>esc(S.groups[S.groupId]?.name||"");
@@ -364,7 +371,7 @@ const groupLabel=id=>{ const g=S.groups[id]; if(!g) return ""; return Object.key
 const legend=()=>`<div class="legend">${ST.map((x,i)=>`<span><i class="st st${i}">${x.s}</i>${x.l}</span>`).join("")}</div>`;
 const pick=(gid,eid)=>{ const s=stOf(S.gymnasts[gid],eid); return `<div class="pick" role="group" aria-label="Statut">${ST.map((x,i)=>`<button class="p${i}" aria-pressed="${s===i}" data-set="${gid}|${eid}|${i}" title="${x.l}" aria-label="${x.l}">${x.s}</button>`).join("")}</div>`; };
 const noGyms=()=>`<div class="empty">Aucun gymnaste dans ce groupe.<br><br><a class="btn primary" href="#gymnastes--ajouter" style="text-decoration:none;display:inline-block">Ajouter des gymnastes</a></div>`;
-const trainNav=r=>`<div class="seg tnav" role="tablist" aria-label="Entraînement">${[["seance","Séance"],["presences","Présences"],["groupes","Groupes"]].map(([k,l])=>`<button role="tab" data-go="${k}" aria-pressed="${r===k}" aria-selected="${r===k}">${l}</button>`).join("")}</div>`;
+const trainNav=r=>`<div class="seg tnav" role="tablist" aria-label="Entraînement">${[["seance","Séance"],["presences","Présences"],["groupes","Groupes"],["notes","Carnet"]].map(([k,l])=>`<button role="tab" data-go="${k}" aria-pressed="${r===k}" aria-selected="${r===k}">${l}</button>`).join("")}</div>`;
 /* pastille de synchronisation : toujours visible en haut des pages */
 function syncPill(){ const n=OUTBOX.length; const off=!navigator.onLine;
   const [cls,txt]=off?["off",n?`Hors ligne · ${n} en attente`:"Hors ligne"]:S.syncErr?["off",n?`${n} en attente · réessayer`:"Pas de réseau"]:n?["wait",`${n} en attente…`]:["ok","À jour"];
@@ -398,6 +405,8 @@ function vAccueil(){
   <section class="card"><h2><span aria-hidden="true">📈</span>Progression du groupe</h2>
    <div class="stats"><div><b>${list.length}</b><span>gymnastes</span></div><div><b>${tot.t?Math.round(tot.d/tot.t*100):0}%</b><span>acquis</span></div><div><b>${list.reduce((s,g)=>s+needs(g).filter(x=>x.ready).length,0)}</b><span>besoins prêts</span></div></div>
    <div class="row"><button class="btn" data-go="gymnastes--recap">Qui sait faire quoi ›</button></div></section>
+  ${(()=>{ const on=openNotes(new Set(po.list.map(g=>g.id))); return on.length?`<section class="card"><h2><span aria-hidden="true">🩹</span>Corrections à reprendre<span class="muted small" style="margin-left:auto;font-weight:500">${on.length}</span></h2><div class="divide">${on.slice(0,4).map(n=>`<div class="li small" style="min-height:0;display:block">${noteHTML(n)}</div>`).join("")}</div><button class="btn link" data-go="notes">Ouvrir le carnet ›</button></section>`:""; })()}
+  ${backupCard()}
   ${rv&&rv.item&&!rv.doneToday?`<section class="card review"><h2><span aria-hidden="true">📝</span>Fiche du jour</h2><p class="small">${esc(rv.item.n||"")}</p><div class="row"><button class="btn primary" data-go="biblio--${rv.item.kind}-${rv.item.id}">Relire cette fiche</button></div></section>`:""}
   </div>`;
 }
@@ -417,6 +426,7 @@ function vEvaluer(id){
 }
 function rankIn(eid,list,s){ return list.filter(g=>effSt(g,eid)===s).sort((a,b)=>{ const ra=(a.rk||{})[eid], rb=(b.rk||{})[eid]; return (ra??1e6)-(rb??1e6)||(a.name||"").localeCompare(b.name||"","fr"); }); }
 function vElement(e,list){
+  if(S.evDate) list=presentOnly(list,S.evDate).list;
   const tgt=S.showAll?list:list.filter(g=>forGym(e,g));
   const pre=preOf(e.id).map(p=>BY[p]).filter(Boolean); S.acc=S.acc||{};
   const groups=[0,1,2,3,4].map(s=>({s,arr:rankIn(e.id,tgt,s)}));
@@ -426,6 +436,7 @@ function vElement(e,list){
   return `<button class="back" data-go="evaluer">‹ Éléments</button>
   <header class="hero"><div class="row">${/^\d{5}$/.test(e.stv||"")?`<span class="tag">N° ${e.stv}</span>`:""}${e.base?`<span class="tag">Base GETUMA</span>`:`${valTag(e)?`<span class="tag val" title="${e.v==="L"?"Liaison":"Valeur EST"}">${e.v==="L"?"Liaison":valTag(e)}</span>`:""}${catRange(e)?`<span class="tag" title="Exigée dans le programme">Programme ${catRange(e)}</span>`:""}`}${e.i?`<span class="tag">Pos. i</span>`:""}${e.h?`<span class="tag">Tenue 2 s</span>`:""}</div><h1>${esc(e.n)}${isAdmin()?` <button class="pen" data-go="biblio--edit-el-${e.id}" aria-label="Modifier l'élément" title="Modifier">✏️</button>`:""}</h1>
    <div class="row"><button class="btn ${S.rankMode?"primary":""}" data-rankmode>${S.rankMode?"Terminer le classement":"Classer du meilleur au moins bon"}</button><a class="btn" href="#biblio--el-${e.id}" style="text-decoration:none">Fiche technique</a></div></header>
+  ${S.evDate?`<div class="banner row" style="justify-content:space-between">Seulement les présents du ${fmtDate(S.evDate)}<button class="btn link" data-evall>Tout le groupe</button></div>`:""}
   ${S.rankMode?"":`<p class="xs muted" style="margin:0">⚡ Évaluation rapide : glisse un nom vers la droite pour monter d'un statut, vers la gauche pour descendre.</p>`}
   ${S.rankMode?`<p class="small muted" style="margin:0">Dans chaque statut, monte en haut le gymnaste le plus proche de réussir (ou qui le fait le mieux).</p>`:legend()}
   ${tgt.length?groups.map(({s,arr})=>{ const key=`${s}`; const open=S.acc[key]??(s<3); return `<details class="acc" data-acc="${key}" ${open?"open":""}><summary><i class="st st${s}">${ST[s].s}</i><b>${ST[s].l}</b><span class="muted">${arr.length}</span></summary>${arr.length?`<div class="divide">${arr.map((g,i)=>row(g,i,arr,s)).join("")}</div>`:`<div class="small muted" style="padding:6px 4px">Personne.</div>`}</details>`; }).join(""):`<div class="empty">Aucun gymnaste concerné par cet élément.</div>`}
@@ -468,22 +479,30 @@ function buildPlan(o){
   const engins=(o.engins&&o.engins.length?o.engins:[S.engin]); const free=o.free||[]; const freeMin=free.reduce((s,f)=>s+f.min,0);
   const main=Math.max(10*engins.length,o.dur-o.warm-o.cool-freeMin); const per=Math.max(10,Math.floor(main/engins.length/5)*5||Math.floor(main/engins.length));
   const blocks=[]; let t=t0; const prev=S.engin;
-  if(o.warm){ blocks.push({t:toHM(t),dur:o.warm,title:"Échauffement",detail:"Mobilisation, poignets, gainage I / C+ / C−, appuis.",stations:[]}); t+=o.warm; }
+  const notes=openNotes(new Set(list.map(g=>g.id))).map(n=>({...noteLine(n),where:n.where}));
+  const sug=n=>{ if(!n.eid||!BY[n.eid]) return ""; if(n.where==="prepa"){ const x=EX?suggestEx(BY[n.eid],1)[0]:null; return x?`Exercice proposé : ${x.n}${x.dos?" ("+x.dos+")":""}`:""; } if(n.where==="warm"){ const p=postesFor(n.eid)[0]; return p?`Éducatif : ${p}`:""; } return ""; };
+  const corrOf=w=>notes.filter(n=>n.where===w).map(n=>({...n,sug:sug(n)}));
+  if(EX===null) loadEx();
+  if(o.warm){ blocks.push({t:toHM(t),dur:o.warm,title:"Échauffement",detail:"Mobilisation, poignets, gainage I / C+ / C−, appuis.",stations:[],corr:corrOf("warm")}); t+=o.warm; }
   engins.forEach((eng,k)=>{ S.engin=eng; const d=k===engins.length-1?main-per*(engins.length-1):per;
-    const stations=workGroups(list,S.maxSize).map((w,i)=>({eid:w.eid,names:w.gyms.map(g=>g.name+(po.a&&presNote(po.a,g)?` (${presNote(po.a,g)})`:"")),coach:coaches.length?coaches[i%coaches.length]:"",postes:w.eid?postesFor(w.eid):["Perfectionnement ou préparation physique"]}));
-    blocks.push({t:toHM(t),dur:d,engin:eng,title:`${enginName(eng)} : groupes de besoin`,detail:o.rot?`Chaque groupe enchaîne ses ateliers et change toutes les ${o.rot} min. Termine par l'élément complet.`:"Chaque groupe enchaîne ses ateliers et termine par l'élément complet.",stations}); t+=d; });
+    const tech=corrOf("tech");
+    const stations=workGroups(list,S.maxSize).map((w,i)=>({corr:tech.filter(n=>n.eid&&n.eid===w.eid),eid:w.eid,names:w.gyms.map(g=>g.name+(po.a&&presNote(po.a,g)?` (${presNote(po.a,g)})`:"")),coach:coaches.length?coaches[i%coaches.length]:"",postes:w.eid?postesFor(w.eid):["Perfectionnement ou préparation physique"]}));
+    const placed=new Set(stations.flatMap(s=>s.corr.map(c=>c.id))); const rest=k===0?tech.filter(n=>!placed.has(n.id)&&(!n.eid||BY[n.eid]&&BY[n.eid].a===eng||k===0)):[];
+    blocks.push({corr:rest,t:toHM(t),dur:d,engin:eng,title:`${enginName(eng)} : groupes de besoin`,detail:o.rot?`Chaque groupe enchaîne ses ateliers et change toutes les ${o.rot} min. Termine par l'élément complet.`:"Chaque groupe enchaîne ses ateliers et termine par l'élément complet.",stations}); t+=d; });
   S.engin=prev;
   free.forEach(f=>{ blocks.push({t:toHM(t),dur:f.min,title:f.t,detail:"Bloc libre",stations:[]}); t+=f.min; });
-  if(o.cool) blocks.push({t:toHM(t),dur:o.cool,title:"Retour au calme",detail:"Souplesse active, bilan rapide.",stations:[]});
+  const pp=corrOf("prepa");
+  if(o.cool) blocks.push({t:toHM(t),dur:o.cool,title:pp.length?"Préparation physique ciblée et retour au calme":"Retour au calme",detail:pp.length?"D'abord les exercices ciblés ci-dessous, puis souplesse active et bilan rapide.":"Souplesse active, bilan rapide.",stations:[],corr:pp});
   return {...o,groupId:S.groupId,apps:engins,blocks,created:new Date().toISOString()};
 }
+const corrHTML=c=>(c&&c.length)?`<div class="corr"><div class="xs"><b>🩹 Corrections du carnet</b></div>${c.map(n=>`<div class="small">${n.who?`<b>${esc(n.who)}</b> : `:""}${n.eid&&BY[n.eid]?`<i>${esc(BY[n.eid].n)}</i> · `:""}${esc(n.txt)}${n.sug?`<div class="xs muted">${esc(n.sug)}</div>`:""}</div>`).join("")}</div>`:"";
 function vPlan(p,unsaved){
   return `<button class="back" data-go="seance">‹ Séances</button>
   <div class="head"><div style="flex:1"><h1 style="font-size:22px">${fmtDate(p.date)} · ${esc(p.start)}</h1><div class="sub">${p.dur} min · ${groupName()} · ${(p.apps||["sol"]).map(enginName).join(" + ")}</div></div></div>
   <div class="row">${unsaved?`<button class="btn primary" id="savePlan">Enregistrer</button>`:""}<button class="btn" id="copyPlan">Copier le texte</button>${!unsaved?`<button class="btn" data-presgo="${p.date}">Présences</button>`:""}${!unsaved?`<button class="btn link danger" data-delplan="${p.id}">Supprimer</button>`:""}</div>
-  <div class="tl">${p.blocks.map(b=>`<div class="slot"><time>${b.t}<div class="xs muted">${b.dur} min</div></time><div style="display:grid;gap:8px"><h3>${esc(b.title)}</h3>${b.detail?`<span class="small muted">${esc(b.detail)}</span>`:""}${(b.stations||[]).map((s,i)=>`<div class="box"><div class="xs muted">Groupe ${i+1}${s.coach?` · ${esc(s.coach)}`:""}</div><b>${s.eid?esc(BY[s.eid]?.n||""):"Consolidation"}</b><div class="small">${s.names.map(esc).join(", ")}</div><ol class="steps xs muted">${s.postes.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>`).join("")}</div></div>`).join("")}</div>`;
+  <div class="tl">${p.blocks.map(b=>`<div class="slot"><time>${b.t}<div class="xs muted">${b.dur} min</div></time><div style="display:grid;gap:8px"><h3>${esc(b.title)}</h3>${b.detail?`<span class="small muted">${esc(b.detail)}</span>`:""}${(b.stations||[]).map((s,i)=>`<div class="box"><div class="xs muted">Groupe ${i+1}${s.coach?` · ${esc(s.coach)}`:""}</div><b>${s.eid?esc(BY[s.eid]?.n||""):"Consolidation"}</b><div class="small">${s.names.map(esc).join(", ")}</div><ol class="steps xs muted">${s.postes.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${corrHTML(s.corr)}${s.eid&&!unsaved?`<div class="row"><button class="btn" data-evfrom="${s.eid}|${p.date}">✓ Évaluer les présents</button></div>`:""}</div>`).join("")}${corrHTML(b.corr)}</div></div>`).join("")}</div>`;
 }
-const planText=p=>{ const L=[`Séance ${p.date} ${p.start} (${p.dur} min)`]; for(const b of p.blocks){ L.push("",`${b.t} ${b.title} (${b.dur} min)`); (b.stations||[]).forEach((s,i)=>L.push(`Groupe ${i+1}${s.coach?" ("+s.coach+")":""} : ${s.eid?BY[s.eid]?.n:"Consolidation"} : ${s.names.join(", ")}`)); } return L.join("\n"); };
+const planText=p=>{ const L=[`Séance ${p.date} ${p.start} (${p.dur} min)`]; for(const b of p.blocks){ L.push("",`${b.t} ${b.title} (${b.dur} min)`); (b.stations||[]).forEach((s,i)=>{ L.push(`Groupe ${i+1}${s.coach?" ("+s.coach+")":""} : ${s.eid?BY[s.eid]?.n:"Consolidation"} : ${s.names.join(", ")}`); (s.corr||[]).forEach(n=>L.push(`  Correction : ${n.who?n.who+" : ":""}${n.txt}`)); }); (b.corr||[]).forEach(n=>L.push(`Correction : ${n.who?n.who+" : ":""}${n.txt}${n.sug?" ("+n.sug+")":""}`)); } return L.join("\n"); };
 
 /* ---------- présences ---------- */
 const presKey=()=>`${S.groupId}_${S.presDate||today()}`;
@@ -747,7 +766,7 @@ function vBiblio(id){
 }
 function vBibElements(){
   const q=norm(S.bibQ); const sol=S.engin==="sol";
-  const els=ALLE.filter(e=>e.a===S.engin&&(!e.hide||(isAdmin()&&!e.del))&&(!q||norm(e.n+" "+e.stv).includes(q))).sort((a,b)=>codeOf(a)-codeOf(b)||minCat(a)-minCat(b)||a.n.localeCompare(b.n,"fr"));
+  const els=ALLE.filter(e=>e.a===S.engin&&(!e.hide||(isAdmin()&&!e.del))&&(!q||norm(e.n+" "+(e.no||"")+" "+e.stv).includes(q))).sort((a,b)=>codeOf(a)-codeOf(b)||minCat(a)-minCat(b)||a.n.localeCompare(b.n,"fr"));
   const by={}; els.forEach(e=>{ const f=famOf(e); (by[f]=by[f]||[]).push(e); });
   const fk=f=>Math.min(...by[f].map(e=>e.base?99999:codeOf(e))); const fams=Object.keys(by).sort((a,b)=>fk(a)-fk(b));
   return `<button class="back" data-go="biblio">‹ Bibliothèque</button><h1 style="font-size:22px">Éléments · ${enginName(S.engin)}</h1>${enginBar()}
@@ -784,7 +803,7 @@ function vFicheEl(e){
   const rich=c.desc||(c.pts||[]).length||rowsOf(c.phases).length;
   return `<button class="back" data-go="biblio--elements">‹ Éléments</button>
   <header class="hero"><div class="row">${/^\d{5}$/.test(e.stv||"")?`<span class="tag">N° ${e.stv}</span>`:""}${e.base?`<span class="tag">Base GETUMA</span>`:`${valTag(e)?`<span class="tag val" title="${e.v==="L"?"Liaison":"Valeur EST"}">${e.v==="L"?"Liaison":valTag(e)}</span>`:""}${catRange(e)?`<span class="tag" title="Exigée dans le programme">Programme ${catRange(e)}</span>`:""}`}${e.i?`<span class="tag">Pos. i</span>`:""}${e.h?`<span class="tag">Tenue 2 s</span>`:""}</div>
-   <h1>${esc(e.n)}</h1><div class="sub">${enginName(e.a)} · ${esc(famOf(e))}${e.est?` · EST ${esc(e.est)}`:""}</div>
+   <h1>${esc(e.n)}</h1>${e.nc?`<div class="sub">Nom officiel : ${esc(e.no)}</div>`:""}<div class="sub">${enginName(e.a)} · ${esc(famOf(e))}${e.est?` · EST ${esc(e.est)}`:""}</div>
    <div class="row">${editBtn("el-"+e.id)}<button class="btn" data-go="evaluer--${e.id}">Évaluer le groupe</button>${f?`<a class="btn" href="${esc(f)}" target="_blank" rel="noopener" style="text-decoration:none">Document lié ↗</a>`:""}</div></header>
   ${FICHE_DEF[e.id]?reviewBanner("el_"+e.id):""}
   ${secs.length>2?`<nav class="toc" aria-label="Sommaire">${secs.map(([id,ic,ti])=>`<button class="pill" data-scroll="sec-${id}">${ic} ${esc(ti.split(" ")[0])}</button>`).join("")}</nav>`:""}
@@ -885,16 +904,79 @@ function delEl(id,after){ const e=BY[id]; if(!e) return; const k="el_"+id;
   confirmBox(`Supprimer « ${e.n} » ?${used?` Il est prérequis de ${used} élément${used>1?"s":""} (les liens seront retirés).`:""}${ev?` ${ev} gymnaste${ev>1?"s ont":" a"} une évaluation sur cet élément (elle reste dans l'historique).`:""}${e.cu?" Cet élément a été ajouté à la main : il sera effacé.":" Élément du catalogue d'origine : tu pourras le restaurer depuis le tableau des éléments."}`,"Supprimer",()=>{
     if(e.cu) store.del("content",k); else store.set("content",k,{...(CT(k)||{}),del:1});
     toast("Élément supprimé"); if(after) go(...after.split("--")); }); }
+
+/* ---------- carnet de corrections : notes du groupe avec @gymnaste et @élément, reprises dans la séance suivante ---------- */
+const WHERE={warm:"Échauffement",prepa:"Préparation physique",tech:"Ateliers techniques"};
+const noteList=()=>Object.entries(S.notes||{}).map(([id,n])=>({id,...n})).filter(n=>n.groupId===S.groupId).sort((a,b)=>(b.date+(b.ts||"")).localeCompare(a.date+(a.ts||"")));
+function noteHTML(n,strip){ if(strip){ let x=n.text||""; (n.refs||[]).forEach(r=>{ x=x.split("@"+r.l).join(""); }); return esc(x.replace(/\s+/g," ").trim()).replace(/^[,:;.\s]+/,""); } let h=esc(n.text||""); (n.refs||[]).slice().sort((a,b)=>b.l.length-a.l.length).forEach(r=>{ const lab="@"+esc(r.l); const ok=r.t==="g"?S.gymnasts[r.id]:BY[r.id]; if(!ok) return;
+  h=h.split(lab).join(`<a class="mention m${r.t}" href="#${r.t==="g"?"gymnastes--":"evaluer--"}${r.id}">${esc(r.l)}</a>`); }); return h.replace(/\n/g,"<br>"); }
+function mentionCands(q){ q=norm(q); const out=[];
+  gyms().forEach(g=>{ const n=g.prenom||g.name; if(!q||norm(g.name).split(/\s+/).some(w=>w.startsWith(q))||norm(g.name).startsWith(q)) out.push({t:"g",id:g.id,l:n,d:"Gymnaste"+(g.cat?" · "+g.cat:"")}); });
+  const els=ALLE.filter(e=>!e.hide&&(e.a===S.engin||q.length>=3)).filter(e=>!q||norm(e.n+" "+(e.no||"")+" "+(e.stv||"")).includes(q)).sort((a,b)=>(a.a===S.engin?0:1)-(b.a===S.engin?0:1)||minCat(a)-minCat(b)).slice(0,10);
+  els.forEach(e=>out.push({t:"e",id:e.id,l:e.n,d:`${enginName(e.a)}${e.stv?" · "+e.stv:""}`}));
+  return out.slice(0,9); }
+function vNotes(){
+  const all=noteList(); const nm=id=>S.gymnasts[id]?S.gymnasts[id].prenom||S.gymnasts[id].name:"";
+  const cols=[{k:"date",l:"Date",get:n=>n.date,num:0},{k:"g",l:"Gymnastes",get:n=>(n.gyms||[]).map(nm).filter(Boolean).join(", ")},{k:"e",l:"Élément",get:n=>(n.els||[]).map(id=>BY[id]?BY[id].n:"").filter(Boolean).join(", "),enum:1},{k:"txt",l:"Note",get:n=>n.text||""},{k:"w",l:"À intégrer dans",get:n=>WHERE[n.where]||"",enum:1},{k:"st",l:"Statut",get:n=>n.done?"Réglé":"À travailler",enum:1}];
+  TF_REG.notes={cols,rows:all}; let list=tfApply("notes",all,cols);
+  const open=all.filter(n=>!n.done).length;
+  return `${banner()}${header("Entraînement",`Carnet de corrections · ${groupName()} · ${open} à travailler`)}${trainNav("notes")}
+  <section class="card"><h2><span aria-hidden="true">📝</span>Nouvelle correction</h2>
+   <div class="mwrap"><textarea class="inp" id="noteText" data-keep rows="3" style="min-height:84px" placeholder="Tape @ pour mentionner un gymnaste ou un élément. Ex. : @Léa @Roue bras pliés pendant l'appui, revoir la poussée des épaules">${esc(S.noteDraft||"")}</textarea><div class="mbox" id="mentionBox" hidden></div></div>
+   <div class="row small"><span class="muted">À reprendre dans :</span><div class="seg" style="width:auto;grid-template-columns:repeat(3,auto)">${Object.entries(WHERE).map(([k,l])=>`<button data-nwhere="${k}" aria-pressed="${(S.noteWhere||"tech")===k}">${l}</button>`).join("")}</div></div>
+   <div class="row"><button class="btn primary" id="noteAdd">Ajouter au carnet</button><span class="xs muted">Les corrections « à travailler » sont reprises automatiquement dans la prochaine séance générée.</span></div></section>
+  ${all.length?`<div class="row small muted"><span style="flex:1">${list.length} note${list.length>1?"s":""}. Touche l'entête d'une colonne pour trier ou filtrer.</span>${tfReset("notes")}</div>
+  <div class="tscroll"><table class="tbl ntbl"><thead><tr>${cols.map(c=>th("notes",c)).join("")}<th></th></tr></thead><tbody>
+   ${list.map(n=>`<tr class="${n.done?"donr":""}"><td class="small nowrap">${fmtDate(n.date)}</td><td class="small">${(n.gyms||[]).map(id=>S.gymnasts[id]?`<a class="mention mg" href="#gymnastes--${id}">${esc(nm(id))}</a>`:"").join(" ")||`<span class="muted">Groupe</span>`}</td>
+    <td class="small">${(n.els||[]).map(id=>BY[id]?`<a class="mention me" href="#evaluer--${id}">${esc(BY[id].n)}</a>`:"").join(" ")}</td><td class="small ntxt">${noteHTML(n,true)}${n.by?`<div class="xs muted">${esc(n.by)}</div>`:""}</td>
+    <td><select class="cell" data-nwh="${n.id}" aria-label="À intégrer dans">${Object.entries(WHERE).map(([k,l])=>`<option value="${k}" ${n.where===k?"selected":""}>${l}</option>`).join("")}</select></td>
+    <td><button class="btn ${n.done?"":"primary"}" data-ndone="${n.id}" style="white-space:nowrap">${n.done?"Réglé ✓":"À travailler"}</button></td>
+    <td><button class="btn icon" data-ndel="${n.id}" aria-label="Supprimer la note">🗑</button></td></tr>`).join("")}</tbody></table></div>`
+  :`<div class="empty">Pas encore de note. Pendant ou après l'entraînement, note ce qui coince : <b>@gymnaste</b>, <b>@élément</b>, le problème et l'idée de correction. GETUMA la reprend dans la prochaine séance.</div>`}`;
+}
+function addNote(){ const ta=$("#noteText"); const text=(ta&&ta.value||"").trim(); if(!text) { if(ta) ta.focus(); return; }
+  const refs=(S.noteRefs||[]).filter(r=>text.includes("@"+r.l)).filter((r,i,a)=>a.findIndex(x=>x.t===r.t&&x.id===r.id)===i);
+  store.set("notes","n"+uid(),{groupId:S.groupId,date:today(),ts:new Date().toISOString().slice(11,19),text:text.slice(0,2000),refs,gyms:refs.filter(r=>r.t==="g").map(r=>r.id),els:refs.filter(r=>r.t==="e").map(r=>r.id),where:S.noteWhere||"tech",done:0,by:(S.me&&S.me.name)||""});
+  S.noteDraft=""; S.noteRefs=[]; toast("Ajouté au carnet"); }
+/* autocomplétion des @mentions (sans re-rendu de la page) */
+let MB={i:0,list:[],start:-1};
+function mentionUpdate(ta){ const box=$("#mentionBox"); if(!box) return; const pos=ta.selectionStart; const before=ta.value.slice(0,pos); const m=before.match(/(?:^|\s)@([^@\n]{0,40})$/);
+  if(!m){ box.hidden=true; MB.list=[]; return; } MB.start=pos-m[1].length-1; MB.list=mentionCands(m[1]); MB.i=0;
+  if(!MB.list.length){ box.hidden=true; return; }
+  box.innerHTML=MB.list.map((c,i)=>`<button type="button" class="mopt ${i===MB.i?"on":""}" data-mi="${i}"><span class="mt ${c.t}">${c.t==="g"?"👤":"🤸"}</span><span class="grow"><b>${esc(c.l)}</b><span class="xs muted"> ${esc(c.d)}</span></span></button>`).join(""); box.hidden=false; }
+function mentionPick(i){ const ta=$("#noteText"); const c=MB.list[i]; if(!ta||!c) return; const pos=ta.selectionStart; const ins="@"+c.l+" ";
+  ta.value=ta.value.slice(0,MB.start)+ins+ta.value.slice(pos); const np=MB.start+ins.length; ta.setSelectionRange(np,np); ta.focus();
+  S.noteRefs=[...(S.noteRefs||[]),{t:c.t,id:c.id,l:c.l}]; S.noteDraft=ta.value; $("#mentionBox").hidden=true; MB.list=[]; }
+document.addEventListener("input",e=>{ if(e.target.id==="noteText"){ S.noteDraft=e.target.value; mentionUpdate(e.target); } });
+document.addEventListener("keydown",e=>{ if(e.target.id!=="noteText"||!MB.list.length||$("#mentionBox").hidden) return;
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){ e.preventDefault(); MB.i=(MB.i+(e.key==="ArrowDown"?1:-1)+MB.list.length)%MB.list.length; document.querySelectorAll(".mopt").forEach((b,i)=>b.classList.toggle("on",i===MB.i)); }
+  else if(e.key==="Enter"||e.key==="Tab"){ e.preventDefault(); mentionPick(MB.i); } else if(e.key==="Escape"){ $("#mentionBox").hidden=true; MB.list=[]; } });
+document.addEventListener("mousedown",e=>{ const o=e.target.closest&&e.target.closest("[data-mi]"); if(o){ e.preventDefault(); mentionPick(+o.dataset.mi); } });
+document.addEventListener("touchend",e=>{ const o=e.target.closest&&e.target.closest("[data-mi]"); if(o){ e.preventDefault(); mentionPick(+o.dataset.mi); } });
+/* corrections ouvertes à reprendre dans une séance (gymnastes présents seulement, ou note de groupe) */
+function openNotes(presentIds){ return noteList().filter(n=>!n.done&&(!(n.gyms||[]).length||!presentIds||(n.gyms||[]).some(id=>presentIds.has(id)))); }
+const noteLine=n=>{ const who=(n.gyms||[]).map(id=>S.gymnasts[id]?(S.gymnasts[id].prenom||S.gymnasts[id].name):"").filter(Boolean).join(", "); let txt=n.text||""; (n.refs||[]).forEach(r=>{ txt=txt.split("@"+r.l).join(""); }); return {id:n.id,who,txt:txt.replace(/\s+/g," ").trim().replace(/^[,:;.\s]+/,""),eid:(n.els||[])[0]||null}; };
+
+/* ---------- sauvegarde complète ---------- */
+function backupNow(){ const data={clubs:S.clubs,groups:S.groups,gymnasts:S.gymnasts,sessions:S.sessions,attendance:S.attendance,notes:S.notes,content:S.content};
+  const blob=new Blob([JSON.stringify({app:"GETUMA",type:"sauvegarde",date:new Date().toISOString(),par:(S.me&&S.me.email)||"",data},null,1)],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`getuma-sauvegarde-${today()}.json`; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },500);
+  LS.set("getuma-lastbackup",today()); toast("Sauvegarde téléchargée"); render(); }
+const backupAge=()=>{ const d=LS.get("getuma-lastbackup",""); return d?Math.floor((new Date(today())-new Date(d))/864e5):null; };
+function backupCard(){ const a=backupAge(); if(a!==null&&a<7) return ""; return `<section class="card bk"><h2><span aria-hidden="true">🛟</span>Sauvegarde</h2><p class="small">${a===null?"Aucune sauvegarde téléchargée sur cet appareil.":`Dernière sauvegarde il y a ${a} jours.`} Télécharge une copie complète (gymnastes, évaluations, séances, carnet, fiches et arbre). À ranger dans iCloud ou Google Drive.</p><div class="row"><button class="btn primary" data-backup>Télécharger la sauvegarde</button></div></section>`; }
+function restoreFile(f){ const r=new FileReader(); r.onload=()=>{ let j; try{ j=JSON.parse(r.result); }catch(e){ toast("Fichier illisible"); return; } const d=j&&j.data; if(!d||j.app!=="GETUMA"){ toast("Ce fichier n'est pas une sauvegarde GETUMA"); return; }
+  const cols=["clubs","groups","gymnasts","sessions","attendance","notes","content"]; const n=cols.reduce((s,c)=>s+Object.keys(d[c]||{}).length,0);
+  confirmBox(`Restaurer la sauvegarde du ${String(j.date||"").slice(0,10)} (${n} documents) ? Les documents de la sauvegarde remplacent les versions actuelles ; ce qui a été créé depuis est conservé.`,"Restaurer",()=>{ cols.forEach(c=>Object.entries(d[c]||{}).forEach(([id,doc])=>{ if(c==="content"&&!isAdmin()) return; if((c==="clubs"||c==="groups")&&!isAdmin()) return; store.set(c,id,doc); })); toast("Restauration en cours…"); }); }; r.readAsText(f); }
 /* ---------- tableau des éléments (admin) : correction rapide, comme le tableau des gymnastes ---------- */
 function vElTable(){
   const q=norm(S.etQ||"");
   const all=ALLE.filter(e=>e.a===S.engin&&!e.base);
-  const dk=e=>norm(e.n).replace(/[^a-z0-9]+/g," ").trim()+(/--/.test(e.n)?"|t":""); const dupN={}; all.forEach(e=>{ dupN[dk(e)]=(dupN[dk(e)]||0)+1; });
+  const dk=e=>norm(e.no||e.n).replace(/[^a-z0-9]+/g," ").trim()+(/--/.test(e.n)?"|t":""); const dupN={}; all.forEach(e=>{ dupN[dk(e)]=(dupN[dk(e)]||0)+1; });
   const isDup=e=>dupN[dk(e)]>1; const isEd=e=>{ const c=CT("el_"+e.id); return !!(c&&(c.n||c.stv!=null||c.v!=null||c.c)); };
   const cats=e=>(e.c||[]).filter(x=>/^C\d$/.test(x)).join(" ");
   const etat=e=>e.del?"Supprimé":[e.cu?"Ajouté":"",isDup(e)?"Doublon":"",!e.stv?"Sans code":"",isEd(e)&&!e.cu?"Modifié":""].filter(Boolean).join(", ")||"OK";
-  const cols=[{k:"code",l:"Code",get:e=>e.stv||"",num:1},{k:"n",l:"Nom",get:e=>e.n},{k:"fam",l:"Famille",get:e=>famOf(e),enum:1},{k:"v",l:"Valeur",get:e=>e.v||"",enum:1},{k:"c",l:"Programme",get:e=>cats(e)||"",enum:1},{k:"src",l:"Origine",get:e=>e.cu?"Ajouté":e.x?"Catalogue EST":"Programme",enum:1},{k:"etat",l:"État",get:etat,enum:1},{k:"hide",l:"Masqué",get:e=>e.hide?"Oui":"Non",enum:1}];
-  const base=all.filter(e=>!q||norm(e.n+" "+e.stv).includes(q));
+  const cols=[{k:"code",l:"Code",get:e=>e.stv||"",num:1},{k:"n",l:"Nom officiel",get:e=>e.no||e.n},{k:"nc",l:"Nom courant",get:e=>e.nc||""},{k:"fam",l:"Famille",get:e=>famOf(e),enum:1},{k:"v",l:"Valeur",get:e=>e.v||"",enum:1},{k:"c",l:"Programme",get:e=>cats(e)||"",enum:1},{k:"src",l:"Origine",get:e=>e.cu?"Ajouté":e.x?"Catalogue EST":"Programme",enum:1},{k:"etat",l:"État",get:etat,enum:1},{k:"hide",l:"Masqué",get:e=>e.hide?"Oui":"Non",enum:1}];
+  const base=all.filter(e=>!q||norm(e.n+" "+(e.no||"")+" "+e.stv).includes(q));
   const st=S.tf.el||{}; const list=tfApply("el",base,cols); if(!st.s) list.sort((a,b)=>codeOf(a)-codeOf(b)||a.n.localeCompare(b.n,"fr"));
   TF_REG.el={cols,rows:base};
   return `<button class="back" data-go="biblio">‹ Bibliothèque</button><h1>Tableau des éléments · ${enginName(S.engin)}</h1>${enginBar()}
@@ -903,7 +985,8 @@ function vElTable(){
   <div class="row small muted"><span style="flex:1">${list.length} élément${list.length>1?"s":""} sur ${all.length}. Touche l'entête d'une colonne pour trier ou filtrer. Les lignes jaunes portent le même nom qu'un autre élément.</span>${tfReset("el")}</div>
   <div class="tscroll"><table class="tbl etbl"><thead><tr>${cols.map(c=>th("el",c,c.k==="code"?"stick":"")).join("")}<th></th></tr></thead><tbody>
   ${list.map(e=>`<tr class="${isDup(e)&&!e.del?"dupr":""}${e.hide?" hidr":""}${e.del?" delr":""}"><td class="stick"><input class="cell code" inputmode="numeric" data-elcell="${e.id}|stv" value="${esc(e.stv||"")}" aria-label="Code"></td>
-   <td class="wide"><textarea class="cell grow" rows="1" data-elcell="${e.id}|n" aria-label="Nom">${esc(e.n)}</textarea></td>
+   <td class="wide"><textarea class="cell grow" rows="1" data-elcell="${e.id}|n" aria-label="Nom officiel">${esc(e.no||e.n)}</textarea></td>
+   <td><textarea class="cell grow" rows="1" style="min-width:130px" data-elcell="${e.id}|nc" placeholder="ex. Flic" aria-label="Nom courant">${esc(e.nc||"")}</textarea></td>
    <td><select class="cell" data-elcell="${e.id}|fam" aria-label="Famille" style="min-width:150px">${famKeys(S.engin).map(k=>`<option value="${esc(k)}" ${famKey(e)===k?"selected":""}>${esc(famName(S.engin,k))}</option>`).join("")}<option value="__new">+ Nouvelle famille…</option></select></td>
    <td><select class="cell" data-elcell="${e.id}|v" aria-label="Valeur"><option value="">-</option>${["B","L","4","5","6","7"].map(v=>`<option ${e.v===v?"selected":""}>${v}</option>`).join("")}</select></td>
    <td><input class="cell" style="width:96px" data-elcell="${e.id}|cats" value="${esc(cats(e))}" placeholder="C1 C2" aria-label="Catégories"></td>
@@ -912,9 +995,10 @@ function vElTable(){
    <td style="text-align:center"><input type="checkbox" data-elcell="${e.id}|hide" ${e.hide?"checked":""} aria-label="Masquer" style="width:20px;height:20px"></td>
    <td style="white-space:nowrap">${e.del?`<button class="btn" data-elrestore="${e.id}">Restaurer</button>`:`<a class="btn link" href="#biblio--el-${e.id}" aria-label="Fiche">Fiche ›</a><button class="btn icon" data-eldel="${e.id}" aria-label="Supprimer ${esc(e.n)}" title="Supprimer">🗑</button>`}</td></tr>`).join("")}</tbody></table></div>`;
 }
-function saveElCell(id,field,val){ const e=BY[id]; if(!e) return; const cur={n:e.n,stv:e.stv,v:e.v,cats:(e.c||[]).filter(x=>/^C\d$/.test(x)).join(" ")};
+function saveElCell(id,field,val){ const e=BY[id]; if(!e) return; const cur={n:e.no||e.n,stv:e.stv,v:e.v,cats:(e.c||[]).filter(x=>/^C\d$/.test(x)).join(" ")};
   const k="el_"+id; const base={...(CT(k)||{})};
   if(field==="hide"){ store.set("content",k,{...base,hide:!!val}); return; }
+  if(field==="nc"){ store.set("content",k,{...base,nc:String(val||"").trim().replace(/\s+/g," ").slice(0,60)||null}); return; }
   if(field==="fam"){ if(val==="__new"){ newFamBox(n=>{ if(!n){ render(); return; } const key=addFam(e.a,n); setTimeout(()=>store.set("content",k,{...(CT(k)||{}),fam:key===famKey0(e)?null:key}),0); }); return; } store.set("content",k,{...base,fam:val===famKey0(e)?null:val}); return; }
   cur[field]=val; store.set("content",k,{...base,...elIdent(e,cur)}); }
 /* ---------- arbre de progression : canevas interactif (étapes en lignes, ordre qui limite les croisements) ---------- */
@@ -1106,7 +1190,7 @@ function vFicheEx(x){
 function edInit(kind,id){
   const key=`${kind}_${id}`; if(S.ed&&S.ed.key===key) return S.ed;
   let d;
-  if(kind==="el"){ const c=elC(id); const tb=v=>rowsOf(v).map(r=>r.join(" | ")); d={n:BY[id].n,hide:!!c.hide,stv:BY[id].stv||"",v:BY[id].v||"",cats:(BY[id].c||[]).filter(x=>/^C\d$/.test(x)).join(" "),desc:c.desc||"",cue:c.cue||"",obj:c.obj||[],pts:c.pts||[],phasesNote:c.phasesNote||"",phases:tb(c.phases),rythme:c.rythme||"",preTech:tb(c.preTech),prePhys:tb(c.prePhys),err:tb(c.err),aide:c.aide||"",parade:c.parade||"",progNote:c.progNote||"",prog:c.prog||[],jeunes:c.jeunes||"",prepaNote:c.prepaNote||"",prepa:tb(c.prepa),check:c.check||[],checkNote:c.checkNote||"",fiche:c.fiche||"",pre:[...preOf(id)],next:nextOf(id).map(e=>e.id),postes:[...postesIds(id)],media:[...(c.media||[])]}; }
+  if(kind==="el"){ const c=elC(id); const tb=v=>rowsOf(v).map(r=>r.join(" | ")); d={n:BY[id].no||BY[id].n,nc:BY[id].nc||"",hide:!!c.hide,stv:BY[id].stv||"",v:BY[id].v||"",cats:(BY[id].c||[]).filter(x=>/^C\d$/.test(x)).join(" "),desc:c.desc||"",cue:c.cue||"",obj:c.obj||[],pts:c.pts||[],phasesNote:c.phasesNote||"",phases:tb(c.phases),rythme:c.rythme||"",preTech:tb(c.preTech),prePhys:tb(c.prePhys),err:tb(c.err),aide:c.aide||"",parade:c.parade||"",progNote:c.progNote||"",prog:c.prog||[],jeunes:c.jeunes||"",prepaNote:c.prepaNote||"",prepa:tb(c.prepa),check:c.check||[],checkNote:c.checkNote||"",fiche:c.fiche||"",pre:[...preOf(id)],next:nextOf(id).map(e=>e.id),postes:[...postesIds(id)],media:[...(c.media||[])]}; }
   else if(kind==="po"){ const p=posteOf(id)||{n:""}; d={n:p.n||"",desc:p.desc||"",fam:p.fam||"",mat:p.mat||"",steps:p.steps||[],crit:p.crit||[],secu:p.secu||"",media:[...(p.media||[])]}; }
   else { const x=exOf(id)||{}; d={n:x.n||"",dos:x.dos||"",mat:Array.isArray(x.mat)?x.mat.join(", "):(x.mat||""),exec:x.exec||[],keys:x.keys||[],bio:x.bio||"",media:[...(x.media||[])]}; }
   d.rev=(CT(`${kind}_${id}`)||{}).rev||""; S.ed={key,kind,id,d:JSON.parse(JSON.stringify(d))}; return S.ed;
@@ -1140,7 +1224,7 @@ function vEdit(kind,id){
     const fTab=(f,l,cols)=>`<label class="f">${l}<span class="xs muted">Une ligne par entrée, colonnes séparées par « | » : ${cols}</span><textarea class="inp" data-keep data-ed="${f}" data-list="1">${esc((d[f]||[]).join("\n"))}</textarea></label>`;
     const sec=(ic,ti,html)=>`<section class="card"><h2><span aria-hidden="true">${ic}</span>${ti}</h2>${html}</section>`;
     /* même ordre que la fiche affichée */
-    body=sec("🏷️","Nom, code et affichage",`${fText("n","Nom de l'élément",d.n)}
+    body=sec("🏷️","Nom, code et affichage",`${fText("n","Nom officiel (EST)",d.n)}${fText("nc","Nom courant (facultatif, ex. « Flic »), affiché en priorité",d.nc||"")}
       <div class="form"><label class="f">Code STV<input class="inp" data-keep data-ed="stv" inputmode="numeric" value="${esc(d.stv)}" placeholder="10901"></label>
       <label class="f">Valeur EST<select class="sel" data-ed="v"><option value="">-</option>${["B","L","4","5","6","7"].map(v=>`<option ${d.v===v?"selected":""}>${v}</option>`).join("")}</select></label></div>
       <label class="f">Catégories du programme<input class="inp" data-keep data-ed="cats" value="${esc(d.cats)}" placeholder="C1 C2"></label>
@@ -1173,7 +1257,7 @@ function edSave(){
   if(ed.kind==="el"){
     const prevNext=nextOf(ed.id).map(e=>e.id);
     const tb=v=>clean(v).map(l=>l.split("|").map(x=>x.trim()));
-    const nm=String(d.n||"").trim(); const out={...(CT(key)||{}),...elIdent(BY[ed.id],{n:nm,stv:d.stv,v:d.v,cats:d.cats}),hide:!!d.hide,desc:d.desc.trim(),cue:d.cue.trim(),obj:clean(d.obj),pts:clean(d.pts),phasesNote:d.phasesNote.trim(),phases:tb(d.phases),rythme:d.rythme.trim(),preTech:tb(d.preTech),prePhys:tb(d.prePhys),err:tb(d.err),aide:d.aide.trim(),parade:d.parade.trim(),progNote:d.progNote.trim(),prog:clean(d.prog),jeunes:d.jeunes.trim(),prepaNote:d.prepaNote.trim(),prepa:tb(d.prepa),check:clean(d.check),checkNote:d.checkNote.trim(),rev:(d.rev||"").trim(),fiche:okUrl(d.fiche.trim())?d.fiche.trim():"",pre:d.pre,postes:d.postes,media:d.media};
+    const nm=String(d.n||"").trim(); const out={...(CT(key)||{}),...elIdent(BY[ed.id],{n:nm,stv:d.stv,v:d.v,cats:d.cats}),nc:String(d.nc||"").trim().slice(0,60)||null,hide:!!d.hide,desc:d.desc.trim(),cue:d.cue.trim(),obj:clean(d.obj),pts:clean(d.pts),phasesNote:d.phasesNote.trim(),phases:tb(d.phases),rythme:d.rythme.trim(),preTech:tb(d.preTech),prePhys:tb(d.prePhys),err:tb(d.err),aide:d.aide.trim(),parade:d.parade.trim(),progNote:d.progNote.trim(),prog:clean(d.prog),jeunes:d.jeunes.trim(),prepaNote:d.prepaNote.trim(),prepa:tb(d.prepa),check:clean(d.check),checkNote:d.checkNote.trim(),rev:(d.rev||"").trim(),fiche:okUrl(d.fiche.trim())?d.fiche.trim():"",pre:d.pre,postes:d.postes,media:d.media};
     store.set("content",key,out);
     for(const x of d.next.filter(x=>!prevNext.includes(x))) store.set("content","el_"+x,{...(CT("el_"+x)||{}),pre:[...new Set([...preOf(x),ed.id])]});
     for(const x of prevNext.filter(x=>!d.next.includes(x))) store.set("content","el_"+x,{...(CT("el_"+x)||{}),pre:preOf(x).filter(p=>p!==ed.id)});
@@ -1316,6 +1400,7 @@ function vReglages(){
   <div class="sec"><div class="label">Éléments affichés</div><div class="pillbar"><button class="pill" data-level="base" aria-pressed="${S.level==="base"}">Bases (C1, C2)</button><button class="pill" data-level="all" aria-pressed="${S.level==="all"}">Tout le programme</button><button class="pill" data-level="est" aria-pressed="${S.level==="est"}">Catalogue EST complet</button></div><span class="xs muted">Le catalogue complet ajoute tous les éléments des tableaux EST (B, C4 à C7) ; ils comptent dans les besoins seulement une fois commencés.</span></div>
   ${g&&isAdmin()?`<div class="sec"><div class="label">Groupe actuel</div><label class="f" for="gName">Nom<input class="inp" id="gName" value="${esc(g.name)}"></label></div>`:""}
   <div class="sec"><div class="label">Synchronisation</div><p class="small muted" style="margin:4px">${S.lastSync?`Dernière synchro : ${new Date(S.lastSync).toLocaleString("fr-CH",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}`:"Pas encore synchronisé"}${OUTBOX.length?` · ${OUTBOX.length} modification(s) en attente`:""}</p><div class="row"><button class="btn" id="syncNow">Synchroniser</button><button class="btn link danger" id="logout">Se déconnecter</button></div></div>
+  <div class="sec"><div class="label">Sauvegarde</div><p class="small muted" style="margin:4px">${backupAge()===null?"Aucune sauvegarde sur cet appareil.":`Dernière sauvegarde : il y a ${backupAge()} jour${backupAge()>1?"s":""}.`} Fichier complet (gymnastes, évaluations, séances, présences, carnet, fiches, arbre, familles) à garder dans iCloud ou Google Drive. Rappel automatique chaque semaine sur la page Aujourd'hui.</p><div class="row"><button class="btn primary" data-backup>Télécharger la sauvegarde</button>${isAdmin()?`<button class="btn" data-restore>Restaurer depuis un fichier…</button>`:""}</div></div>
   <div class="sec"><div class="label">Installer sur le téléphone</div><p class="small muted" style="margin:4px">iPhone : dans Safari, Partager puis « Sur l'écran d'accueil ». Android : dans Chrome, menu ⋮ puis « Installer l'application ».</p></div>`;
 }
 function vAdmin(){
@@ -1348,7 +1433,7 @@ function render(){
   if(!S.groups[S.groupId]) S.groupId=(entries.find(([id])=>Object.values(S.gymnasts).some(g=>gGroups(g).includes(id)))||entries[0]||[null])[0];
   const {r,id}=parse();
   document.querySelectorAll("#tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.tab===TAB_OF[r]?"page":"false"));
-  { const ta=document.querySelector('#tabs a[data-tab="entrainement"]'); if(ta) ta.setAttribute("href","#"+(["seance","presences","groupes"].includes(r)?r:(S.lastTrain||"seance"))); if(["seance","presences","groupes"].includes(r)) S.lastTrain=r; }
+  { const ta=document.querySelector('#tabs a[data-tab="entrainement"]'); if(ta) ta.setAttribute("href","#"+(["seance","presences","groupes","notes"].includes(r)?r:(S.lastTrain||"seance"))); if(["seance","presences","groupes","notes"].includes(r)) S.lastTrain=r; }
   { const bt=document.querySelector('#tabs a[href="#biblio"]'); if(bt){ let due=false; try{ due=isAdmin()&&S.mode!=="login"&&typeof todayReview==="function"&&(()=>{ const x=todayReview(); return !!x.item&&!x.doneToday; })(); }catch(e){} bt.classList.toggle("due",due); } }
   if(S.mode==="login"){ document.getElementById("tabs").hidden=true; const fa=document.activeElement&&document.activeElement.id; if(fa&&/^(li|su)/.test(fa)) return; V.innerHTML=vAuth(); return; }
   document.getElementById("tabs").hidden=false;
@@ -1360,7 +1445,8 @@ function render(){
   const board=r==="biblio"&&id==="arbre"; V.classList.toggle("board",board); document.body.classList.toggle("boardmode",board);
   syncEls();
   const rk=r+"--"+(id||""); const keepSc=S._scR===rk?[...V.querySelectorAll(".tscroll,.pillbar,#tcanvas")].map(el=>[el.scrollTop,el.scrollLeft]):[]; S._scR=rk;
-  V.innerHTML=({accueil:vAccueil,evaluer:vEvaluer,groupes:vGroupes,seance:vSeance,presences:vPresences,biblio:vBiblio,gymnastes:vGymnastes})[r](id);
+  if(!(r==="evaluer"&&id)) S.evDate=null;
+  V.innerHTML=({accueil:vAccueil,evaluer:vEvaluer,groupes:vGroupes,seance:vSeance,presences:vPresences,notes:vNotes,biblio:vBiblio,gymnastes:vGymnastes})[r](id);
   V.querySelectorAll(".tscroll,.pillbar,#tcanvas").forEach((el,i)=>{ if(keepSc[i]){ el.scrollTop=keepSc[i][0]; el.scrollLeft=keepSc[i][1]; } });
   autoGrow(V);
   window.scrollTo(0,sy);
@@ -1404,6 +1490,14 @@ document.addEventListener("click",e=>{
   if(t.dataset.max){ S.maxSize=+t.dataset.max; saveUi(); render(); return; }
   if(t.dataset.level){ S.level=t.dataset.level; saveUi(); render(); return; }
   if(t.hasAttribute("data-eladd")){ addElBox(); return; }
+  if(t.id==="noteAdd"){ addNote(); return; }
+  if(t.dataset.nwhere){ S.noteWhere=t.dataset.nwhere; render(); return; }
+  if(t.dataset.ndone){ const n=S.notes[t.dataset.ndone]; if(n) store.patch("notes",t.dataset.ndone,{done:n.done?0:1,doneAt:n.done?"":today()}); return; }
+  if(t.dataset.ndel){ const id=t.dataset.ndel; confirmBox("Supprimer cette note ?","Supprimer",()=>store.del("notes",id)); return; }
+  if(t.hasAttribute("data-backup")){ backupNow(); return; }
+  if(t.hasAttribute("data-restore")){ const i=document.createElement("input"); i.type="file"; i.accept="application/json,.json"; i.onchange=()=>i.files[0]&&restoreFile(i.files[0]); i.click(); return; }
+  if(t.dataset.evfrom){ const [eid,d]=t.dataset.evfrom.split("|"); S.evDate=d; go("evaluer",eid); return; }
+  if(t.hasAttribute("data-evall")){ S.evDate=null; render(); return; }
   if(t.dataset.eldel){ delEl(t.dataset.eldel,t.dataset.after||null); return; }
   if(t.dataset.elrestore){ const k="el_"+t.dataset.elrestore; store.set("content",k,{...(CT(k)||{}),del:null}); toast("Élément restauré"); return; }
   if(t.dataset.famren){ const [a,k]=t.dataset.famren.split("|"); famRenameBox(a,k); return; }
@@ -1461,6 +1555,7 @@ document.addEventListener("click",e=>{
 document.addEventListener("change",e=>{
   const t=e.target;
   if(t.id==="groupSel"){ S.groupId=t.value; saveUi(); render(); }
+  else if(t.dataset.nwh){ store.patch("notes",t.dataset.nwh,{where:t.value}); }
   else if(t.dataset.famname){ const [a,k]=t.dataset.famname.split("|"); setFamName(a,k,t.value); toast("Nom enregistré"); }
   else if(t.id==="treeEngin"){ S.engin=t.value; S.treeFam=""; S.treeSel=null; try{ localStorage.setItem("getuma-engin",S.engin); }catch(x){} render(); }
   else if(t.dataset.cat){ store.patch("gymnasts",t.dataset.cat,{cat:t.value}); }
@@ -1502,7 +1597,7 @@ document.addEventListener("input",e=>{ if(e.target.id==="etQ"){ S.etQ=e.target.v
 window.addEventListener("hashchange",()=>{ window.scrollTo(0,0); if(location.hash==="#gymnastes--admin") S.admin=null; if(location.hash==="#gymnastes--tableau") S.tOrd=null; if(!location.hash.startsWith("#biblio--edit-")) S.ed=null; render(); });
 
 /* ---------- démarrage ---------- */
-(()=>{ const c=LS.get("getuma-cache",null); if(c&&S.me){ Object.assign(S,{content:c.content||{},clubs:c.clubs||{},groups:c.groups||{},gymnasts:c.gymnasts||{},sessions:c.sessions||{},attendance:c.attendance||{},members:c.members||{}}); S.mode="shared"; } for(const op of OUTBOX) applyLocal(op); })();
+(()=>{ const c=LS.get("getuma-cache",null); if(c&&S.me){ Object.assign(S,{content:c.content||{},clubs:c.clubs||{},groups:c.groups||{},gymnasts:c.gymnasts||{},sessions:c.sessions||{},attendance:c.attendance||{},notes:c.notes||{},members:c.members||{}}); S.mode="shared"; } for(const op of OUTBOX) applyLocal(op); })();
 if(!S.me) S.mode="login";
 render();
 if(navigator.onLine) call("/api/auth/me","GET").then(r=>{ if(r.status===401){ wipeLocal(); toLogin(); } else if(r.ok){ S.me=r.d.user; if(S.mode==="login") S.mode="loading"; saveCache(); render(); pull(); } }).catch(()=>{});
