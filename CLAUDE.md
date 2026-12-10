@@ -18,6 +18,7 @@ L'historique Git conserve l'ancien site (dernier commit : e9f782c).
 - `lib/blobdb.ts` : lecture, écriture, mise à jour conditionnelle (etag) des documents JSON, stockés dans Postgres (Neon, table `docs`).
 - `lib/pg.ts` : connexion Neon, création des tables, import unique des anciens documents Blob (table `meta`, clé `blob_import`).
   Tant que l'import n'a pas réussi, l'API répond en erreur (le cache local des appareils est conservé). `SKIP_BLOB_IMPORT=1` pour démarrer à vide.
+  `/api/etat` : état technique sans données (base joignable, import fait ou en attente, nombre de documents).
 - `lib/auth.ts` : comptes (scrypt), session en cookie HttpOnly signé HMAC (`gsess`, 30 jours), version de session `sv` pour couper les sessions.
 - Routes : `/api/auth/{signup,login,logout,me,password,profile}`, `/api/admin` (admin seulement), `/api/db` (données filtrées par droits).
 - Chemins des documents (table `docs`) : `db/{clubs|groups|gymnasts|sessions|attendance|content}/{id}.json`, `media/{uuid}.{ext}`, `users/{uid}.json`, `users-email/{sha256(email)}.json`.
