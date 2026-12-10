@@ -3,18 +3,44 @@
 # CLAUDE.md : Contexte du projet GETUMA
 
 ## C'est quoi GETUMA ?
-GETUMA Coach : outil de gestion d'équipe pour coachs de gymnastique aux agrès (STV/FSG).
-Évaluer qui sait faire quoi, former des groupes de travail par besoin, générer une séance, suivre la progression.
+Catalogue pédagogique public des éléments de gymnastique aux agrès (STV/FSG), complément au catalogue officiel STV.
+Promesse : « Tout le savoir des agrès, ouvert à tous. » Logo « getuma » en minuscules ; dans les textes : GETUMA.
 Domaine : getuma.app (projet Vercel `gym-agres`, auto-deploy sur push `main`).
 
-Le catalogue public de fiches (ancienne version du site) a été retiré le 23.11.2026 au profit de l'app.
-Les fiches Markdown restent dans `content/elements/` (non utilisées par l'app pour l'instant).
-L'historique Git conserve l'ancien site (dernier commit : e9f782c).
+Recentrage du 10.12.2026 : le catalogue redevient l'app principale (`public/index.html`, servie sur `/`).
+L'outil de gestion GETUMA Coach est en pause, masqué mais conservé tel quel dans `public/coach.html` (servi sur `/coach`, aucun lien depuis le catalogue).
+Les fiches Markdown restent dans `content/elements/` (non utilisées).
+
+## Catalogue public (public/index.html, refonte du 10.12.2026)
+- HTML + CSS + JS vanilla, sans build, sans compte. Routes par hash : `#/` accueil, `#/{engin}` liste, `#/el/{id}[/erreurs|exercices|fsg]` fiche.
+  Hiérarchie : accueil (engins) › engin (liste par famille, filtre de niveau non mémorisé) › fiche (4 onglets : Technique, Erreurs, Exercices, FSG).
+  Sur ordinateur (≥ 1024 px) : liste à gauche et fiche à droite sans changer de page.
+- Données : `public/data/catalogue.json` généré par `node scripts/build-catalogue.mjs` depuis les constantes de `public/coach.html`
+  (RAW, EST, FUND, familles, PRE, FICHE_DEF, POSTES_*, POSTE_INFO) et `public/data/fiches.json`. Relancer le script après toute
+  modification de ces données. `public/data/exercices.json` chargé en arrière-plan.
+- Corrections de l'admin : `GET /api/catalogue` (public) renvoie la collection `content` sans les champs privés (rev, ok, by).
+  Le catalogue applique noms, noms courants, masqués/supprimés, éléments ajoutés, familles, textes de fiches (règle `ver`/`edAt`),
+  postes et exercices. Si la base est indisponible, il garde la version d'origine (dernière réponse gardée dans localStorage `getuma-content`).
+- Onglet FSG : uniquement l'officiel (valeur EST et règle d'utilisation, programme C1-C4, `--` tenue 2 s, colonne i, critères `check`, source EST + lien STV).
+- Identité « Terrain v3 » : polices auto-hébergées dans `public/fonts` (Inter Tight titres et logo, Instrument Sans texte, JetBrains Mono codes ; licence OFL).
+  Couleurs de base magnésie #F2EFE8 / carte #FBF9F5 / encre #23211E / bois #C9A27A ; sombre automatique (prefers-color-scheme).
+  Une couleur + un pictogramme par engin (`[data-a=…]` → `--c` texte, `--t` fond) : Sol #2C5A8A, Anneaux #A3392E, Saut #B7862A (texte #8C6414),
+  Barres parallèles #8A5A3B, Barre fixe #5E7A5A (texte #4E6A4A), Barres asymétriques #6B4A7A. Pictogrammes provisoires (dessins maison).
+  Icône : « g » Inter Tight 800 + deux traits bois (le signe --) : `public/icon.svg`, PNG générés avec rsvg-convert.
+- Mouvement (principes Apple) : retour visuel au toucher (scale 0,97), View Transitions entre pages (avancer = glisse depuis la droite,
+  revenir = repart à droite, le nom de l'élément devient le titre de la fiche), ressorts sans rebond (`--spring` en CSS linear(), `spring()` en JS),
+  panneau du bas pour postes et exercices (glisser au doigt, projection de la vitesse, résistance en butée), retour par glissement depuis
+  le bord gauche dans l'app installée seulement, en-tête translucide. prefers-reduced-motion : fondus ; prefers-reduced-transparency : en-tête opaque.
+- Clavier : `/` ou ⌘K / Ctrl K = recherche (nom, code EST, famille, niveau), ↑ ↓ Entrée, Échap = fermer puis remonter d'un niveau, ← → entre onglets.
+- Chargement : écran avec l'icône ; si plus d'1 s, les deux traits se remplissent en boucle (2 s, comme une tenue).
+- Service worker `getuma-v30` : données, polices et icônes servies depuis le cache puis mises à jour ; pages réseau d'abord.
+- À venir (feuille de route) : propositions de correction par la communauté avec modération, connexion sécurisée + mot de passe oublié
+  (noreply@getuma.app), vraies pages par fiche et plusieurs langues (FR, DE, IT, EN) pour le référencement, AdSense (confidentialité + cookies).
 
 ## Architecture
 - Next.js 16 (App Router) utilisé seulement pour l'API et l'hébergement.
-- `public/index.html` : l'app entière (HTML + CSS + JS vanilla, sans build). Servie sur `/` via un rewrite dans `next.config.ts`.
-- `public/sw.js` + `public/manifest.json` + icônes : PWA installable, coquille disponible hors-ligne. Monter la version `V` de sw.js à chaque changement d'index.html.
+- `public/index.html` : catalogue public. `public/coach.html` : app coach (en pause). Rewrites `/` et `/coach` dans `next.config.ts`.
+- `public/sw.js` + `public/manifest.json` + icônes : PWA installable, coquille disponible hors-ligne. Monter la version `V` de sw.js à chaque changement d'index.html ou de coach.html.
 - `lib/blobdb.ts` : lecture, écriture, mise à jour conditionnelle (etag) des documents JSON, stockés dans Postgres (Neon, table `docs`).
 - `lib/pg.ts` : connexion Neon, création des tables, import unique des anciens documents Blob (table `meta`, clé `blob_import`).
   Tant que l'import n'a pas réussi, l'API répond en erreur (le cache local des appareils est conservé). `SKIP_BLOB_IMPORT=1` pour démarrer à vide.
