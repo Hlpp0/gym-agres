@@ -1,4 +1,4 @@
-import { deleteDoc, json, listPaths, readDoc, touchRev } from "@/lib/blobdb";
+import { deleteDoc, json, readDoc, readPrefix, touchRev } from "@/lib/blobdb";
 import { csrfOk, emailPath, forgetUser, usersChanged, getUser, hashPassword, patchUser, publicUser, tempPassword, userPath, type User } from "@/lib/auth";
 
 // Administration : réservée au rôle admin. Liste des comptes, validation, rôles, sociétés, mots de passe.
@@ -11,10 +11,7 @@ export async function GET(req: Request) {
   const me = await getUser(req);
   if (!me) return json({ error: "auth" }, 401);
   if (me.role !== "admin") return json({ error: "forbidden" }, 403);
-  const paths = await listPaths("users/");
-  const users = (
-    await Promise.all(paths.map(async (p) => (await readDoc(p))?.data as unknown as User | undefined))
-  ).filter(Boolean).map((u) => publicUser(u as User));
+  const users = (await readPrefix("users/")).map((d) => publicUser(d.data as unknown as User));
   users.sort((a, b) => (a.status === "pending" ? -1 : 1) - (b.status === "pending" ? -1 : 1) || a.name.localeCompare(b.name, "fr"));
   return json({ users });
 }

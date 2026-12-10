@@ -1,8 +1,8 @@
-import { deepMerge, deleteDoc, json, listPaths, readDoc, touchRev, updateDoc, writeDoc, REV_PATH, type Doc } from "@/lib/blobdb";
+import { deepMerge, deleteDoc, json, readDoc, readPrefix, touchRev, updateDoc, writeDoc, REV_PATH, type Doc } from "@/lib/blobdb";
 import { csrfOk, getUser, publicUser, type User } from "@/lib/auth";
 
 // API de GETUMA Coach : sociétés, groupes, gymnastes, séances, présences.
-// Stockage : Blob privé, un JSON par document : db/{collection}/{id}.json.
+// Stockage : Postgres (table docs), un JSON par document : db/{collection}/{id}.json.
 // Droits : l'admin voit et modifie tout. Un coach voit les sociétés de son compte (user.clubs)
 // et peut modifier les gymnastes, séances et présences de leurs groupes. Sociétés et groupes : admin seulement.
 // Un gymnaste peut appartenir à plusieurs groupes, y compris de sociétés différentes (champ groupIds).
@@ -34,7 +34,7 @@ class HttpError extends Error {
   }
 }
 
-// Quota Vercel Blob : chaque lecture compte. On garde la base en mémoire (par instance) et on ne la relit
+// Stockage Postgres. On garde la base en mémoire (par instance) et on ne la relit
 // que si le numéro de révision db/_rev.json a changé. Un poll sans changement = 1 seule lecture.
 const REV = REV_PATH;
 type Cache = { rev: string; all: All | null; users: User[] | null; usersAt: number };
@@ -62,19 +62,10 @@ async function bump(startRev: string) {
 
 async function readAll(): Promise<All> {
   const out: All = { clubs: {}, groups: {}, gymnasts: {}, sessions: {}, attendance: {}, notes: {}, content: {} };
-  const paths = await listPaths("db/");
-  await Promise.all(
-    paths.map(async (p) => {
-      const m = p.match(/^db\/([a-z]+)\/(.+)\.json$/);
-      if (!m || !(COLS as readonly string[]).includes(m[1])) return;
-      try {
-        const d = await readDoc(p);
-        if (d) out[m[1] as Col][m[2]] = d.data;
-      } catch (e) {
-        console.error("read", p, e);
-      }
-    }),
-  );
+  for (const { path, data } of await readPrefix("db/")) {
+    const m = path.match(/^db\/([a-z]+)\/(.+)\.json$/);
+    if (m && (COLS as readonly string[]).includes(m[1])) out[m[1] as Col][m[2]] = data;
+  }
   return out;
 }
 
@@ -105,8 +96,7 @@ function scope(all: All, u: User) {
 async function members(clubIds: Set<string>) {
   const out: Record<string, { uid: string; name: string; bdns: string }[]> = {};
   if (!C.users || Date.now() - C.usersAt > 5 * 60_000) {
-    const paths = await listPaths("users/");
-    C.users = (await Promise.all(paths.map(async (p) => (await readDoc(p))?.data as unknown as User | undefined))).filter(Boolean) as User[];
+    C.users = (await readPrefix("users/")).map((d) => d.data as unknown as User);
     C.usersAt = Date.now();
   }
   const users = C.users;

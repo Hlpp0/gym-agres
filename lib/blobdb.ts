@@ -1,38 +1,50 @@
-import { list, get, put, del } from "@vercel/blob";
+import { newEtag, ready, sql } from "./pg";
 
-// Accès au Blob store privé : un document JSON par chemin.
+// Accès aux documents JSON de GETUMA, stockés dans Postgres (table docs).
+// Même interface que l'ancien stockage Blob : un document par chemin, écriture conditionnelle par etag.
 export type Doc = Record<string, unknown>;
 
+class PreconditionFailed extends Error {
+  constructor() {
+    super("precondition failed");
+    this.name = "BlobPreconditionFailedError";
+  }
+}
+
 export async function readDoc(p: string): Promise<{ data: Doc; etag: string } | null> {
-  const r = await get(p, { access: "private", useCache: false });
-  if (!r || r.statusCode !== 200) return null;
-  const txt = await new Response(r.stream).text();
-  return { data: JSON.parse(txt) as Doc, etag: r.blob.etag };
+  await ready();
+  const rows = (await sql()`select data, etag from docs where path = ${p}`) as { data: Doc; etag: string }[];
+  return rows[0] ? { data: rows[0].data, etag: rows[0].etag } : null;
 }
 
 export async function writeDoc(p: string, data: Doc, etag?: string) {
-  return put(p, JSON.stringify(data), {
-    access: "private",
-    contentType: "application/json",
-    addRandomSuffix: false,
-    allowOverwrite: true,
-    ...(etag ? { ifMatch: etag } : {}),
-  });
+  await ready();
+  const txt = JSON.stringify(data);
+  const e = newEtag();
+  if (etag) {
+    const rows = (await sql()`update docs set data = ${txt}::jsonb, etag = ${e}, updated_at = now() where path = ${p} and etag = ${etag} returning path`) as unknown[];
+    if (!rows.length) throw new PreconditionFailed();
+  } else {
+    await sql()`insert into docs (path, data, etag) values (${p}, ${txt}::jsonb, ${e}) on conflict (path) do update set data = excluded.data, etag = excluded.etag, updated_at = now()`;
+  }
+  return { pathname: p, etag: e };
 }
 
 export async function deleteDoc(p: string) {
-  await del(p).catch(() => {});
+  await ready();
+  await sql()`delete from docs where path = ${p}`;
 }
 
 export async function listPaths(prefix: string): Promise<string[]> {
-  const paths: string[] = [];
-  let cursor: string | undefined;
-  do {
-    const r = await list({ prefix, cursor, limit: 1000 });
-    r.blobs.forEach((b) => paths.push(b.pathname));
-    cursor = r.hasMore ? r.cursor : undefined;
-  } while (cursor);
-  return paths;
+  await ready();
+  const rows = (await sql()`select path from docs where starts_with(path, ${prefix}) order by path`) as { path: string }[];
+  return rows.map((r) => r.path);
+}
+
+/** Tous les documents d'un préfixe en une seule requête (remplace liste + une lecture par document). */
+export async function readPrefix(prefix: string): Promise<{ path: string; data: Doc }[]> {
+  await ready();
+  return (await sql()`select path, data from docs where starts_with(path, ${prefix})`) as { path: string; data: Doc }[];
 }
 
 export function deepMerge(a: Doc | undefined, b: Doc): Doc {
