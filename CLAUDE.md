@@ -51,7 +51,7 @@ L'historique Git conserve l'ancien site (dernier commit : e9f782c).
 
 ## Fonctionnement côté app
 - Cache local (localStorage) + file d'attente des modifications (`getuma-outbox`) : on évalue hors-ligne, l'envoi part au retour du réseau.
-- Synchronisation : pull toutes les 60 s quand l'app est visible, et au retour en ligne. Les opérations refusées par le serveur (droits) sont retirées de la file.
+- Synchronisation : pull toutes les 5 min quand l'app est visible, au retour sur l'app (visibilitychange) et au retour en ligne. Les opérations refusées par le serveur (droits) sont retirées de la file.
 - Catalogue : programme (RAW, fichier GETUMA_elements.xlsx, catégories C1-C3 exigées) + 4 fondamentaux GETUMA
   + catalogue complet EST (`EST`, 709 éléments extraits le 24.11.2026 des tableaux d'évaluation : Sol 2025-09, Anneaux 2025-09,
   Saut 2025-01, Reck 2025-01, Barres parallèles 2025-01, Barres asymétriques scolaires 2018-04 ; script /tmp/est/parse.py, pdfplumber).
@@ -68,9 +68,9 @@ L'historique Git conserve l'ancien site (dernier commit : e9f782c).
 - Tableau : la position de scroll des zones `.tscroll` et `.pillbar` est conservée à chaque rendu.
 - Pas d'acquis implicite (essayé puis abandonné le 24.11.2026 à la demande d'Hippolyte) : `implicitOk` renvoie toujours faux.
   Progression = éléments de sa catégorie ET des catégories inférieures + bases, tous à évaluer.
-- Quota Vercel Blob (offre gratuite : 10 000 lectures simples/mois) : `/api/db` garde la base en mémoire par instance et ne la relit
+- Stockage Postgres (Neon gratuit, 100 heures-CU/mois : la base se met en veille sans requêtes, d'où le poll à 5 min) : `/api/db` garde la base en mémoire par instance et ne la relit
   que si `db/_rev.json` a changé (`touchRev` à chaque écriture, y compris comptes). Le client envoie `?rev=` et reçoit `{same:true}`
-  si rien n'a changé ; poll toutes les 60 s. Utilisateur de session gardé 60 s en mémoire (`UCACHE`), liste des comptes 5 min.
+  si rien n'a changé ; poll toutes les 5 min. Utilisateur de session gardé 60 s en mémoire (`UCACHE`), liste des comptes 5 min.
 - Page d'un élément (Évaluer) : accordéons par statut (non abordé en haut, maîtrisé en bas), état gardé dans `S.acc`.
   Mode « Classer » : `gymnast.rk[eid]` ordonne les gymnastes à l'intérieur de chaque statut (qui est le plus proche de réussir).
 - Fiche gymnaste façon profil (avatar, catégorie, année, groupes, 3 chiffres), « Modifier le profil » repliable.

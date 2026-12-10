@@ -1721,7 +1721,7 @@ window.addEventListener("hashchange",()=>{ window.scrollTo(0,0); if(location.has
 if(!S.me) S.mode="login";
 render();
 if(navigator.onLine) call("/api/auth/me","GET").then(r=>{ if(r.status===401){ wipeLocal(); toLogin(); } else if(r.ok){ S.me=r.d.user; if(S.mode==="login") S.mode="loading"; saveCache(); render(); pull(); } }).catch(()=>{});
-setInterval(()=>{ if(document.visibilityState==="visible") pull(); },60000); /* 60 s : économise le quota de lectures */
+setInterval(()=>{ if(document.visibilityState==="visible") pull(); },300000); /* 5 min : laisse la base Neon se mettre en veille ; relecture immédiate au retour sur l app */
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") pull(); });
 window.addEventListener("online",()=>{ render(); pull(); });
 window.addEventListener("offline",render);
